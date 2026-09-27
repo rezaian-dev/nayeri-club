@@ -1,0 +1,452 @@
+@import "tailwindcss";
+@import "../styles/motion.css";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   NAYERI — Design tokens
+   Palette: "Obsidian & Iris Glass" — platinum metallics + one glass accent (iris violet with aqua glint)
+   ========================================================================== */
+
+:root {
+  --radius: 1rem;
+
+  /* base surfaces (light = "porcelain") */
+  --background: #f4f4f1;
+  --foreground: #0b0e1a;
+  --card: #ffffff;
+  --card-foreground: #0b0e1a;
+  --popover: #ffffff;
+  --popover-foreground: #0b0e1a;
+  --muted: #ebebe7;
+  --muted-foreground: #3f4759;
+  --border: #c5ccdd;
+  --input: #c1c8da;
+  --ring: #6a5cf7;
+
+  /* brand */
+  --primary: #4f46e5;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e9f2;
+  --secondary-foreground: #0a0b10;
+  --accent: #0ea5b7;
+  --accent-foreground: #ffffff;
+  --destructive: #e11d48;
+  --destructive-foreground: #ffffff;
+
+  /* iridescent accents */
+  --iris: #5a4bf5;
+  --aqua: #0fa3b8;
+  --orchid: #7729d8;
+  --platinum: #7c8598;
+
+  /* effects */
+  --glass: 255 255 255;
+  --glass-alpha: 0.62;
+  --grid: rgba(10, 11, 16, 0.055);
+  --glow: 106 92 247;
+  --shadow-color: 12 14 22;
+  --metal-a: #2c3446;
+  --metal-b: #6d7789;
+  --metal-c: #10151f;
+
+  /* ambient background strength */
+  --wash-1: rgba(90, 76, 230, 0.05);
+  --wash-2: rgba(11, 148, 168, 0.035);
+  --blob-1: 0.14;
+  --blob-2: 0.11;
+  --blob-3: 0.08;
+  --spot: 0.05;
+  --grid-alpha: 0.55;
+  --tint-plain: rgba(70, 82, 110, 0.085);
+  --tint-iris: rgba(84, 70, 220, 0.085);
+  --tint-aqua: rgba(11, 148, 168, 0.08);
+  --tint-orchid: rgba(140, 60, 220, 0.07);
+
+  --font-body: var(--font-vazirmatn), system-ui, sans-serif;
+  --font-display: var(--font-vazirmatn), system-ui, sans-serif;
+  --font-latin: var(--font-latin), serif;
+}
+
+.dark {
+  --background: #06070b;
+  --foreground: #eef0f7;
+  --card: #0b0d14;
+  --card-foreground: #eef0f7;
+  --popover: #0b0d14;
+  --popover-foreground: #eef0f7;
+  --muted: #12141d;
+  --muted-foreground: #8d95a9;
+  --border: rgba(255, 255, 255, 0.09);
+  --input: rgba(255, 255, 255, 0.12);
+  --ring: #8b7dff;
+
+  --primary: #8b7dff;
+  --primary-foreground: #0a0b10;
+  --secondary: #161925;
+  --secondary-foreground: #eef0f7;
+  --accent: #35dcef;
+  --accent-foreground: #04161a;
+  --destructive: #fb7185;
+  --destructive-foreground: #1a0208;
+
+  --iris: #9d90ff;
+  --aqua: #6eebf7;
+  --orchid: #c084fc;
+  --platinum: #b7bfd1;
+
+  --glass: 255 255 255;
+  --glass-alpha: 0.045;
+  --grid: rgba(255, 255, 255, 0.05);
+  --glow: 139 125 255;
+  --shadow-color: 0 0 0;
+  --metal-a: #fbfcff;
+  --metal-b: #aab2c4;
+  --metal-c: #6b7387;
+
+  --wash-1: rgba(139, 125, 255, 0.16);
+  --wash-2: rgba(79, 227, 240, 0.10);
+  --blob-1: 0.5;
+  --blob-2: 0.42;
+  --blob-3: 0.3;
+  --spot: 0.1;
+  --grid-alpha: 0.85;
+  --tint-plain: rgba(170, 182, 212, 0.05);
+  --tint-iris: rgba(139, 125, 255, 0.075);
+  --tint-aqua: rgba(79, 227, 240, 0.06);
+  --tint-orchid: rgba(192, 132, 252, 0.055);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-iris: var(--iris);
+  --color-aqua: var(--aqua);
+  --color-orchid: var(--orchid);
+  --color-platinum: var(--platinum);
+
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-latin: var(--font-latin);
+
+  --radius-sm: calc(var(--radius) - 0.5rem);
+  --radius-md: calc(var(--radius) - 0.25rem);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+  --radius-2xl: calc(var(--radius) + 1rem);
+  --radius-3xl: calc(var(--radius) + 1.75rem);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-marquee-reverse: marquee-reverse 42s linear infinite;
+  --animate-aurora: aurora 22s ease-in-out infinite alternate;
+  --animate-float: float 9s ease-in-out infinite;
+  --animate-spin-slow: spin 26s linear infinite;
+  --animate-shimmer: shimmer 3.2s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 3.6s ease-out infinite;
+  --animate-tick: tick 1s steps(1) infinite;
+  --animate-twinkle: twinkle 2.8s ease-in-out infinite;
+  --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+  --animate-accordion-up: accordion-up 0.24s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+@keyframes aurora {
+  0% { transform: translate3d(-6%, -4%, 0) scale(1); }
+  50% { transform: translate3d(5%, 6%, 0) scale(1.15); }
+  100% { transform: translate3d(-3%, 8%, 0) scale(1.05); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(-1.5%) rotate(-0.4deg); }
+  50% { transform: translateY(1.5%) rotate(0.4deg); }
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 200% 50%; }
+  50% { background-position: 0% 50%; }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.55; }
+  70% { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes tick {
+  0%, 49% { opacity: 0.9; }
+  50%, 100% { opacity: 0.25; }
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  /* grids default to shrinkable tracks so wide children never widen the page on mobile */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "ss02";
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--iris) 32%, transparent);
+    color: var(--foreground);
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  /* Persian numerals look better slightly tighter */
+  .tnum {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+  /* thin, brand-tinted scrollbar */
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--muted-foreground) 40%, transparent);
+    border-radius: 999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+}
+
+@layer utilities {
+  /*
+   * Iris Liquid Glass — one recipe for every translucent surface.
+   * Layers: fill + pointer specular (--lg-x/--lg-y) → prismatic rim (::before)
+   * → film grain (::after) → inner highlights and depth shadows.
+   */
+  .glass,
+  .glass-strong,
+  .surface {
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(
+        60% 80% at var(--lg-x, 30%) var(--lg-y, 0%),
+        rgb(255 255 255 / var(--lg-spot, 0.16)),
+        transparent 70%
+      ),
+      linear-gradient(165deg, rgb(255 255 255 / var(--lg-top, 0.12)), rgb(255 255 255 / 0.015) 55%),
+      color-mix(in oklab, var(--card) var(--lg-fill, 70%), transparent);
+    backdrop-filter: blur(var(--lg-blur, 26px)) saturate(185%);
+    -webkit-backdrop-filter: blur(var(--lg-blur, 26px)) saturate(185%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / var(--lg-edge, 0.38)),
+      inset 0 -1px 0 rgb(var(--shadow-color) / 0.08),
+      0 34px 80px -42px rgb(var(--shadow-color) / 0.7),
+      0 2px 8px -4px rgb(var(--shadow-color) / 0.3);
+    transition: box-shadow 0.5s ease, background-color 0.5s ease;
+  }
+  .glass-strong { --lg-fill: 84%; --lg-blur: 34px; }
+  .surface { --lg-fill: 76%; --lg-blur: 22px; }
+  /* prismatic rim: a 1px conic gradient masked to the border only */
+  .glass::before,
+  .glass-strong::before,
+  .surface::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 210deg,
+      rgb(var(--glow) / 0.55),
+      rgb(255 255 255 / 0.5) 12%,
+      color-mix(in oklab, var(--aqua) 70%, transparent) 26%,
+      transparent 40%,
+      rgb(var(--glow) / 0.35) 58%,
+      rgb(255 255 255 / 0.18) 74%,
+      color-mix(in oklab, var(--aqua) 60%, transparent) 88%,
+      rgb(var(--glow) / 0.55)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    opacity: 0.85;
+    z-index: 1;
+  }
+  /* film grain so the glass reads as material, not flat color */
+  .glass::after,
+  .glass-strong::after,
+  .surface::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 0;
+  }
+  /* animated prism border for hero and key call-outs (few elements only) */
+  @property --lg-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .glass-prism::before {
+    background: conic-gradient(
+      from var(--lg-angle),
+      rgb(var(--glow) / 0.7),
+      rgb(255 255 255 / 0.6) 12%,
+      color-mix(in oklab, var(--aqua) 80%, transparent) 26%,
+      transparent 40%,
+      rgb(var(--glow) / 0.45) 58%,
+      rgb(255 255 255 / 0.2) 74%,
+      color-mix(in oklab, var(--aqua) 70%, transparent) 88%,
+      rgb(var(--glow) / 0.7)
+    );
+    animation: lg-spin 9s linear infinite;
+  }
+  .glass:hover,
+  .glass-strong:hover,
+  .surface:hover {
+    --lg-spot: 0.24;
+    --lg-edge: 0.5;
+  }
+  @keyframes lg-spin {
+    to { --lg-angle: 360deg; }
+  }
+  .text-metal {
+    background-image: linear-gradient(
+      168deg,
+      var(--metal-a) 0%,
+      var(--metal-b) 42%,
+      var(--metal-c) 62%,
+      var(--metal-a) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .ring-glow {
+    box-shadow:
+      0 0 0 1px color-mix(in oklab, var(--iris) 35%, transparent),
+      0 0 44px -8px color-mix(in oklab, var(--iris) 55%, transparent);
+  }
+  .grid-lines {
+    background-image:
+      linear-gradient(to right, var(--grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+    background-size: 64px 64px;
+  }
+  .dot-grid {
+    background-image: radial-gradient(var(--grid) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+    mix-blend-mode: soft-light;
+  }
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 55%, transparent);
+  }
+  .perspective {
+    perspective: 1200px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .hide-scrollbar {
+    scrollbar-width: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* circular theme reveal (View Transitions) — driven by ThemeToggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) {
+  z-index: 2;
+  animation: vt-reveal 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes vt-reveal {
+  from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(var(--vt-r, 160%) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+
+/* keep the page width constant while overlays (select, dialog) lock scroll */
+html {
+  scrollbar-gutter: stable;
+}
