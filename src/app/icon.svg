@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="NAYERI">
+  <defs>
+    <linearGradient id="tile" x1="6" y1="2" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1b1f2b"/>
+      <stop offset="0.52" stop-color="#0b0d14"/>
+      <stop offset="1" stop-color="#05060a"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1="10" y1="8" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.92"/>
+      <stop offset="0.42" stop-color="#c9d2e2" stop-opacity="0.34"/>
+      <stop offset="0.62" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="1" stop-color="#8892a6" stop-opacity="0.24"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="21" y1="19" x2="44" y2="45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#cfd6e6"/>
+      <stop offset="0.34" stop-color="#a78bfa"/>
+      <stop offset="0.72" stop-color="#5eead4"/>
+      <stop offset="1" stop-color="#c4b5fd"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(32 20) rotate(90) scale(30)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="0" y="0" width="64" height="64" rx="15" fill="url(#tile)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.4" fill="none" stroke="url(#chrome)" stroke-width="1.5"/>
+  <circle cx="32" cy="32" r="30" fill="url(#glow)"/>
+
+  <!-- 12 o'clock accent -->
+  <path d="M32 8v3.6" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- cardinal ticks -->
+  <g stroke="url(#chrome)" stroke-width="1.5" stroke-linecap="round" opacity="0.9">
+    <path d="M9.6 32h2.8"/><path d="M51.6 32h2.8"/><path d="M32 51.6v2.8"/>
+  </g>
+
+  <!-- N monogram -->
+  <path d="M21.5 44V20L42.5 44V20" fill="none" stroke="url(#mark)" stroke-width="6"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M21.5 44V20L42.5 44V20" fill="none" stroke="#ffffff" stroke-opacity="0.26"
+        stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
