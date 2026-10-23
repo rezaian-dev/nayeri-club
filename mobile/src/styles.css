@@ -1,0 +1,496 @@
+/* Nayeri Club mobile: Iris Liquid Glass. Tokens mirror the website palette. */
+
+@font-face {
+  font-family: "Vazirmatn";
+  font-display: swap;
+}
+
+:root {
+  --bg: #f4f4f1;
+  --ink: #0b0e1a;
+  --muted: #5d6175;
+  --iris: #5a4bf5;
+  --aqua: #0fa3b8;
+  --glass-fill: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.78);
+  --glass-line: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 18px 40px -22px rgba(20, 22, 60, 0.35);
+  --danger: #c2413a;
+  --radius-xl: 28px;
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #06070b;
+    --ink: #eef0f7;
+    --muted: #9aa0b8;
+    --iris: #9d90ff;
+    --aqua: #6eebf7;
+    --glass-fill: rgba(22, 24, 38, 0.6);
+    --glass-strong: rgba(30, 33, 52, 0.82);
+    --glass-line: rgba(255, 255, 255, 0.12);
+    --glass-shadow: 0 22px 50px -24px rgba(0, 0, 0, 0.8);
+    --danger: #ff8a82;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Vazirmatn Variable", "Vazirmatn", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+/* Ambient light: three soft Iris and Aqua washes behind everything. */
+.app {
+  position: relative;
+  min-height: 100%;
+  overflow-x: hidden;
+  isolation: isolate;
+}
+
+.app::before {
+  content: "";
+  position: fixed;
+  inset: -20% -20% auto -20%;
+  height: 80vh;
+  background:
+    radial-gradient(40% 50% at 15% 20%, color-mix(in srgb, var(--iris) 30%, transparent), transparent 70%),
+    radial-gradient(35% 45% at 90% 10%, color-mix(in srgb, var(--aqua) 26%, transparent), transparent 70%),
+    radial-gradient(50% 40% at 50% 90%, color-mix(in srgb, var(--iris) 16%, transparent), transparent 70%);
+  filter: blur(18px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.screen {
+  padding: calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 118px);
+  display: grid;
+  gap: 16px;
+  animation: rise 420ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Liquid Glass surface: blur, saturated fill, a bright rim and a soft depth shadow. */
+.glass {
+  position: relative;
+  background: var(--glass-fill);
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-xl);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    var(--glass-shadow);
+  padding: 18px;
+}
+
+.glass--strong {
+  background: var(--glass-strong);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #fff;
+  background: linear-gradient(135deg, var(--iris), var(--aqua));
+  box-shadow: 0 10px 24px -10px var(--iris);
+}
+
+.brand__title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.brand__sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 2px 0 0;
+}
+
+.eyebrow {
+  font-size: 12px;
+  color: var(--iris);
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+h1 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 700;
+}
+
+p {
+  margin: 0;
+  line-height: 1.8;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 16px; /* prevents zoom on focus in WebView */
+  color: var(--ink);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-line);
+  border-radius: var(--radius-md);
+  padding: 13px 14px;
+  outline: none;
+  transition: box-shadow 200ms ease, border-color 200ms ease;
+}
+
+.textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  border-color: var(--iris);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--iris) 22%, transparent);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--danger);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 13px;
+  margin: 0;
+}
+
+.button {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  min-height: 50px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--iris), color-mix(in srgb, var(--iris) 60%, var(--aqua)));
+  box-shadow: 0 14px 28px -14px var(--iris);
+  transition: transform 160ms ease, opacity 160ms ease;
+  cursor: pointer;
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: none;
+  border: 1px solid var(--glass-line);
+}
+
+.chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.chip {
+  flex: 0 0 auto;
+  font: inherit;
+  font-size: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-fill);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: transparent;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 14px;
+  align-items: center;
+  text-align: start;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform 180ms ease;
+}
+
+.product-card:active {
+  transform: scale(0.985);
+}
+
+.product-card img,
+.hero-image {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--iris) 10%, transparent);
+}
+
+.product-card__meta {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.product-card__name {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.price {
+  font-weight: 800;
+  font-size: 16px;
+  color: var(--iris);
+}
+
+.pill {
+  justify-self: start;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--aqua) 18%, transparent);
+  color: var(--ink);
+}
+
+.spec-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.spec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+  font-size: 14px;
+}
+
+.spec-list li:last-child {
+  border-bottom: 0;
+}
+
+.spec-list span:first-child {
+  color: var(--muted);
+}
+
+.progress {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--iris), var(--aqua));
+}
+
+.notice {
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--aqua) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--aqua) 35%, transparent);
+}
+
+.skeleton {
+  height: 96px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(90deg, var(--glass-fill), var(--glass-strong), var(--glass-fill));
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Floating glass tab bar, bottom of the screen. */
+.tabbar {
+  position: fixed;
+  inset-inline: 12px;
+  bottom: calc(env(safe-area-inset-bottom) + 10px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 6px;
+  border-radius: 26px;
+  z-index: 10;
+}
+
+.tabbar button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: color 200ms ease, background 200ms ease;
+}
+
+.tabbar button[aria-current="page"] {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--iris) 18%, transparent);
+  font-weight: 700;
+}
+
+.tabbar svg {
+  width: 22px;
+  height: 22px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stack {
+  display: grid;
+  gap: 12px;
+}
+
+.order {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.order:last-child {
+  border-bottom: 0;
+}
+
+.article p + p {
+  margin-top: 14px;
+}
+
+.article-body {
+  font-size: 16px;
+  color: color-mix(in srgb, var(--ink) 88%, transparent);
+}
+
+.back {
+  appearance: none;
+  border: 1px solid var(--glass-line);
+  background: var(--glass-fill);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  border-radius: 999px;
+  padding: 9px 14px;
+  backdrop-filter: blur(18px);
+  cursor: pointer;
+  justify-self: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}
