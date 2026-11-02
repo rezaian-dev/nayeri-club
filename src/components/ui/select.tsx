@@ -111,72 +111,76 @@ function Select({
   );
 }
 
-const SelectTrigger = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<"button">>(
-  function SelectTrigger({ className, children, onKeyDown, ...props }, ref) {
-    const { open, setOpen, active, setActive, choose, labels, listId, value, optionCount } = useSelect();
-    const keys = Object.keys(labels);
+function SelectTrigger({
+  className,
+  children,
+  onKeyDown,
+  ref,
+  ...props
+}: React.ComponentPropsWithRef<"button">) {
+  const { open, setOpen, active, setActive, choose, labels, listId, value, optionCount } = useSelect();
+  const keys = Object.keys(labels);
 
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
-      onKeyDown?.(e);
-      if (e.defaultPrevented) return;
-      if (!open) {
-        if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
-          e.preventDefault();
-          setOpen(true);
-        }
-        return;
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    onKeyDown?.(e);
+    if (e.defaultPrevented) return;
+    if (!open) {
+      if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) {
+        e.preventDefault();
+        setOpen(true);
       }
-      if (e.key === "Escape") {
-        e.preventDefault();
-        setOpen(false);
-      } else if (e.key === "ArrowDown") {
-        e.preventDefault();
-        setActive(Math.min(optionCount - 1, active + 1));
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        setActive(Math.max(0, active - 1));
-      } else if (e.key === "Home") {
-        e.preventDefault();
-        setActive(0);
-      } else if (e.key === "End") {
-        e.preventDefault();
-        setActive(optionCount - 1);
-      } else if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        if (keys[active]) choose(keys[active]);
-      }
-    };
+      return;
+    }
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setOpen(false);
+    } else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setActive(Math.min(optionCount - 1, active + 1));
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive(Math.max(0, active - 1));
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      setActive(0);
+    } else if (e.key === "End") {
+      e.preventDefault();
+      setActive(optionCount - 1);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      if (keys[active]) choose(keys[active]);
+    }
+  };
 
-    return (
-      <button
-        ref={ref}
-        type="button"
-        role="combobox"
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        aria-controls={listId}
-        data-state={open ? "open" : "closed"}
-        data-placeholder={value ? undefined : ""}
-        onClick={() => setOpen(!open)}
-        onKeyDown={handleKeyDown}
-        className={cn(
-          "group flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-input bg-card/70 px-3.5 text-[14px] outline-none transition-[border-color,box-shadow] duration-200",
-          "hover:border-foreground/25 focus-visible:border-iris/60 focus-visible:ring-[3px] focus-visible:ring-iris/20",
-          "aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
-          "[&>span]:truncate",
-          className,
-        )}
-        {...props}
-      >
-        {children}
-        <ChevronDown
-          aria-hidden
-          className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:rotate-180 group-data-[state=open]:text-iris"
-        />
-      </button>
-    );
-  },
-);
+  return (
+    <button
+      ref={ref}
+      type="button"
+      role="combobox"
+      aria-haspopup="listbox"
+      aria-expanded={open}
+      aria-controls={listId}
+      data-state={open ? "open" : "closed"}
+      data-placeholder={value ? undefined : ""}
+      onClick={() => setOpen(!open)}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        "group flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-input bg-card/70 px-3.5 text-[14px] outline-hidden transition-[border-color,box-shadow] duration-200",
+        "hover:border-foreground/25 focus-visible:border-iris/60 focus-visible:ring-[3px] focus-visible:ring-iris/20",
+        "aria-invalid:border-destructive disabled:cursor-not-allowed disabled:opacity-50",
+        "[&>span]:truncate",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+      <ChevronDown
+        aria-hidden
+        className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:rotate-180 group-data-[state=open]:text-iris"
+      />
+    </button>
+  );
+}
 
 function SelectValue({ placeholder }: { placeholder?: string }) {
   const { value, labels } = useSelect();
@@ -204,33 +208,41 @@ function SelectContent({ className, align = "start", children }: { className?: s
   );
 }
 
-const SelectItem = React.forwardRef<HTMLDivElement, { value: string; children: React.ReactNode; className?: string }>(
-  function SelectItem({ value, children, className }, ref) {
-    const { value: current, choose, active, setActive, labels } = useSelect();
-    const index = Object.keys(labels).indexOf(value);
-    const selected = current === value;
-    return (
-      <div
-        ref={ref}
-        role="option"
-        aria-selected={selected}
-        data-highlighted={index === active || undefined}
-        onPointerMove={() => setActive(index)}
-        onClick={() => choose(value)}
-        className={cn(
-          "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-lg py-2.5 ps-8 pe-3 text-[13.5px] transition-colors duration-150",
-          index === active && "bg-secondary text-foreground",
-          selected && "font-medium text-iris",
-          className,
-        )}
-      >
-        <span className="absolute start-2.5 flex size-4 items-center justify-center">
-          {selected && <Check aria-hidden className="size-4 text-iris" />}
-        </span>
-        {children}
-      </div>
-    );
-  },
-);
+function SelectItem({
+  value,
+  children,
+  className,
+  ref,
+}: {
+  value: string;
+  children: React.ReactNode;
+  className?: string;
+  ref?: React.Ref<HTMLDivElement>;
+}) {
+  const { value: current, choose, active, setActive, labels } = useSelect();
+  const index = Object.keys(labels).indexOf(value);
+  const selected = current === value;
+  return (
+    <div
+      ref={ref}
+      role="option"
+      aria-selected={selected}
+      data-highlighted={index === active || undefined}
+      onPointerMove={() => setActive(index)}
+      onClick={() => choose(value)}
+      className={cn(
+        "relative flex w-full cursor-pointer select-none items-center gap-2 rounded-lg py-2.5 ps-8 pe-3 text-[13.5px] transition-colors duration-150",
+        index === active && "bg-secondary text-foreground",
+        selected && "font-medium text-iris",
+        className,
+      )}
+    >
+      <span className="absolute start-2.5 flex size-4 items-center justify-center">
+        {selected && <Check aria-hidden className="size-4 text-iris" />}
+      </span>
+      {children}
+    </div>
+  );
+}
 
 export { Select, SelectTrigger, SelectValue, SelectContent, SelectItem };
