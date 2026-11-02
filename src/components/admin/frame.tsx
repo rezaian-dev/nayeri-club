@@ -128,7 +128,7 @@ export function AdminFrame({ children }: { children: React.ReactNode }) {
             }}
             trigger={["click"]}
           >
-            <button type="button" aria-label="حساب مدیر" className="rounded-xl outline-none ring-offset-2 focus-visible:ring-2 focus-visible:ring-ring">
+            <button type="button" aria-label="حساب مدیر" className="rounded-xl outline-hidden ring-offset-2 focus-visible:ring-2 focus-visible:ring-ring">
               <Avatar size={34} className="bg-[linear-gradient(120deg,var(--iris),var(--aqua))]" icon={<UserOutlined />} />
             </button>
           </Dropdown>

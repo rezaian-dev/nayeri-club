@@ -45,9 +45,9 @@ export function ThemeToggle({ className }: { className?: string }) {
       aria-pressed={dark}
       title={dark ? "حالت روشن" : "حالت تیره"}
       className={cn(
-        "group relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-card/60 text-foreground shadow-sm backdrop-blur-md",
+        "group relative grid size-10 shrink-0 place-items-center overflow-hidden rounded-full border border-border bg-card/60 text-foreground shadow-xs backdrop-blur-md",
         "transition-[transform,border-color,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-foreground/25 active:scale-95",
-        "focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-iris/30",
+        "focus-visible:outline-hidden focus-visible:ring-[3px] focus-visible:ring-iris/30",
         className,
       )}
     >

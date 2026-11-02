@@ -37,7 +37,7 @@ export function SectionHeading({
       <div className={cn("max-w-2xl", centered && "flex flex-col items-center")}>
         <Reveal>
           <span className="inline-flex items-center gap-2.5">
-            <span className="h-px w-5 bg-gradient-to-l from-iris/70 to-transparent" />
+            <span className="h-px w-5 bg-linear-to-l from-iris/70 to-transparent" />
             <span className="text-[11.5px] tracking-[0.24em] text-muted-foreground">
               {eyebrow}
             </span>
@@ -78,13 +78,13 @@ export function SectionSeam({ className }: { className?: string }) {
       aria-hidden
       className={cn("relative mx-auto flex max-w-6xl items-center gap-4 px-5 sm:px-8", className)}
     >
-      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-border to-transparent" />
+      <span className="h-px flex-1 bg-linear-to-l from-transparent via-border to-transparent" />
       <span className="flex items-center gap-1.5 opacity-60">
         <span className="size-1 rounded-full bg-iris" />
-        <span className="h-1 w-6 rounded-full bg-gradient-to-l from-iris/60 to-aqua/60" />
+        <span className="h-1 w-6 rounded-full bg-linear-to-l from-iris/60 to-aqua/60" />
         <span className="size-1 rounded-full bg-aqua" />
       </span>
-      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-border to-transparent" />
+      <span className="h-px flex-1 bg-linear-to-r from-transparent via-border to-transparent" />
     </div>
   );
 }
@@ -148,8 +148,8 @@ export function SectionBand({
         </div>
       )}
       {/* hairline seams top & bottom */}
-      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-l from-transparent via-border to-transparent" />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-l from-transparent via-border to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-linear-to-l from-transparent via-border to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-px bg-linear-to-l from-transparent via-border to-transparent" />
       {/* gem node on the top seam */}
       <span
         aria-hidden

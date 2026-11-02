@@ -98,7 +98,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.9 }}
-            className="absolute -right-1 top-2 flex max-w-[15rem] items-start gap-3 rounded-2xl border border-border bg-card px-3.5 py-3 shadow-sm sm:-right-6 sm:top-6"
+            className="absolute -right-1 top-2 flex max-w-[15rem] items-start gap-3 rounded-2xl border border-border bg-card px-3.5 py-3 shadow-xs sm:-right-6 sm:top-6"
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-iris/10">
               <Hand className="size-4 text-iris" />
@@ -116,7 +116,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 1.05 }}
-            className="absolute -left-2 bottom-4 flex max-w-[15rem] items-start gap-3 rounded-2xl border border-border bg-card px-3.5 py-3 shadow-sm sm:-left-8 sm:bottom-10"
+            className="absolute -left-2 bottom-4 flex max-w-[15rem] items-start gap-3 rounded-2xl border border-border bg-card px-3.5 py-3 shadow-xs sm:-left-8 sm:bottom-10"
           >
             <span className="grid size-8 shrink-0 place-items-center rounded-xl bg-aqua/10">
               <Gauge className="size-4 text-aqua" />

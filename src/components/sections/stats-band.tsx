@@ -9,7 +9,7 @@ export function StatsBand() {
       <Reveal>
         <div className="relative overflow-hidden rounded-[32px] border border-border bg-card/40 px-6 py-9 backdrop-blur-md sm:px-10">
           <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-iris/60 to-transparent" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-iris/60 to-transparent" />
 
           <div className="relative grid grid-cols-2 gap-y-9 sm:grid-cols-4">
             {stats.map((stat, i) => (
@@ -22,7 +22,7 @@ export function StatsBand() {
                 className="relative px-3 text-center sm:px-6"
               >
                 {i !== 0 && (
-                  <span className="absolute inset-y-1 right-0 hidden w-px bg-gradient-to-b from-transparent via-border to-transparent sm:block" />
+                  <span className="absolute inset-y-1 right-0 hidden w-px bg-linear-to-b from-transparent via-border to-transparent sm:block" />
                 )}
                 <p className="font-latin text-3xl font-light tracking-tight sm:text-[2.4rem]">
                   <CountUp to={stat.value} decimals={stat.value % 1 !== 0 ? 1 : 0} />

@@ -101,7 +101,7 @@ export function AuthPanel() {
                 onClick={() => switchMode(id)}
                 className={cn(
                   "flex h-9 items-center justify-center gap-1.5 rounded-xl text-[12.5px] transition-colors",
-                  mode === id ? "bg-card font-semibold text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground",
+                  mode === id ? "bg-card font-semibold text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
                 )}
               >
                 <Icon className="size-3.5" aria-hidden />

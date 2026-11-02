@@ -82,7 +82,7 @@ export function ProductCard({
         </div>
 
         {/* details */}
-        <div className="relative z-10 mt-auto flex flex-col gap-3 border-t border-border/70 bg-gradient-to-b from-transparent to-card/70 px-5 pb-5 pt-4">
+        <div className="relative z-10 mt-auto flex flex-col gap-3 border-t border-border/70 bg-linear-to-b from-transparent to-card/70 px-5 pb-5 pt-4">
           <div className="flex items-start justify-between gap-3">
             <div>
               <h3 className="text-[15px] font-semibold tracking-tight">{product.name}</h3>

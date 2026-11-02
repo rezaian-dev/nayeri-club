@@ -123,7 +123,7 @@ export default function AboutPage() {
                 sizes="100vw"
                 priority
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
+              <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/20 to-transparent" />
               <blockquote className="absolute bottom-5 right-5 max-w-md text-[13px] leading-8 text-foreground/90 sm:bottom-8 sm:right-8 sm:text-[15px]">
                 «ساعتِ خوب، ساعتِ گران نیست؛ ساعتی است که بیست سال بعد هم بتوان
                 تعمیرش کرد.»

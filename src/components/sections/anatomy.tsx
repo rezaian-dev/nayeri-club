@@ -143,7 +143,7 @@ export function Anatomy() {
           <div className="order-1 lg:order-2">
             <Reveal>
               <span className="inline-flex items-center gap-2.5">
-                <span className="h-px w-5 bg-gradient-to-l from-aqua/70 to-transparent" />
+                <span className="h-px w-5 bg-linear-to-l from-aqua/70 to-transparent" />
                 <span className="text-[11.5px] tracking-[0.24em] text-muted-foreground">
                   آناتومیِ یک نیر‌ی
                 </span>

@@ -35,7 +35,7 @@ export function MobileDock() {
           <div className="rounded-[27px] bg-[linear-gradient(160deg,color-mix(in_oklab,var(--iris)_50%,transparent),color-mix(in_oklab,var(--border)_80%,transparent)_45%,color-mix(in_oklab,var(--aqua)_40%,transparent))] p-px shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">
             <div className="relative overflow-hidden rounded-[26px] bg-card/60 backdrop-blur-3xl saturate-150">
               {/* top hairline + inner light */}
-              <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent dark:via-white/30" />
+              <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-linear-to-r from-transparent via-white/60 to-transparent dark:via-white/30" />
               <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_-20%,rgba(255,255,255,0.10),transparent_60%)]" />
 
               <ul className="relative grid grid-cols-5 items-stretch px-1 py-1.5">
@@ -59,7 +59,7 @@ export function MobileDock() {
                             transition={{ type: "spring", stiffness: 420, damping: 34, mass: 0.7 }}
                             className="absolute inset-x-0.5 inset-y-0 -z-0 rounded-[18px] border border-white/10 bg-[linear-gradient(165deg,color-mix(in_oklab,var(--iris)_30%,transparent),color-mix(in_oklab,var(--aqua)_14%,transparent)_70%,transparent)] shadow-[0_10px_26px_-16px_var(--iris)]"
                           >
-                            <span className="absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+                            <span className="absolute inset-x-3 top-0 h-px bg-linear-to-r from-transparent via-white/80 to-transparent" />
                             <motion.span
                               aria-hidden
                               initial={{ x: "-120%" }}

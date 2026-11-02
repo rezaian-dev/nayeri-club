@@ -42,7 +42,7 @@ export function Atelier() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority={false}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
               <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
 
               {/* floating badge */}

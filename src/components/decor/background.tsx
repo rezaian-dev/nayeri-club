@@ -170,7 +170,7 @@ export function Background() {
 export function SectionDivider({ className = "" }: { className?: string }) {
   return (
     <div className={`relative mx-auto h-px w-full max-w-6xl overflow-hidden ${className}`}>
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-border to-transparent" />
+      <div className="h-px w-full bg-linear-to-r from-transparent via-border to-transparent" />
     </div>
   );
 }
