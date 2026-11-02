@@ -3,7 +3,7 @@
 import * as React from "react";
 import { App, Button, Card, Descriptions, Drawer, Select, Space, Steps, Table, Tag, Segmented } from "antd";
 import { EyeOutlined } from "@ant-design/icons";
-import type { ColumnsType } from "antd/es/table";
+import type { TableColumnsType } from "antd";
 
 import { fmtMillion, fmtToman, orderTone } from "@/components/admin/format";
 import { PageHeader } from "@/components/admin/views/page-header";
@@ -30,7 +30,7 @@ function OrderDetail({ order }: { order: AdminOrder }) {
         />
       )}
 
-      <Descriptions column={1} size="small" bordered labelStyle={{ width: 130 }}>
+      <Descriptions column={1} size="small" bordered styles={{ label: { width: 130 } }}>
         <Descriptions.Item label="شماره سفارش"><span className="font-latin tnum">{order.id}</span></Descriptions.Item>
         <Descriptions.Item label="مشتری">{order.customer}</Descriptions.Item>
         <Descriptions.Item label="شهر">{order.city}</Descriptions.Item>
@@ -63,7 +63,7 @@ export function OrdersView() {
     return acc;
   }, {});
 
-  const columns: ColumnsType<AdminOrder> = [
+  const columns: TableColumnsType<AdminOrder> = [
     { title: "شماره", dataIndex: "id", key: "id", fixed: "start", width: 110, render: (v: string) => <span className="font-latin tnum font-medium">{v}</span> },
     {
       title: "مشتری",

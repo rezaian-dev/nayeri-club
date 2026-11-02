@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { App, Button, Card, Form, Input, Modal, Segmented, Select, Table, Tag } from "antd";
 import { EditOutlined, EyeOutlined, PlusOutlined } from "@ant-design/icons";
-import type { ColumnsType } from "antd/es/table";
+import type { TableColumnsType } from "antd";
 
 import { fmtNumber } from "@/components/admin/format";
 import { PageHeader } from "@/components/admin/views/page-header";
@@ -50,7 +50,7 @@ export function JournalView() {
   const [open, setOpen] = React.useState(false);
   const rows = filter === "all" ? journalRows : journalRows.filter((r) => r.status === filter);
 
-  const columns: ColumnsType<Row> = [
+  const columns: TableColumnsType<Row> = [
     {
       title: "عنوان",
       dataIndex: "title",

@@ -4,7 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import { App, Button, Card, Col, Drawer, Form, Input, InputNumber, Row, Segmented, Select, Space, Switch, Table, Tag, Tooltip } from "antd";
 import { EditOutlined, PlusOutlined, SearchOutlined } from "@ant-design/icons";
-import type { ColumnsType } from "antd/es/table";
+import type { TableColumnsType } from "antd";
 
 import { fmtNumber, productTone } from "@/components/admin/format";
 import { PageHeader } from "@/components/admin/views/page-header";
@@ -98,7 +98,7 @@ export function ProductsView() {
       (query.trim() === "" || row.name.includes(query.trim()) || row.ref.toLowerCase().includes(query.trim().toLowerCase())),
   );
 
-  const columns: ColumnsType<AdminProductRow> = [
+  const columns: TableColumnsType<AdminProductRow> = [
     {
       title: "محصول",
       key: "product",
