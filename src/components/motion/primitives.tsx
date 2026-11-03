@@ -186,7 +186,8 @@ export function Tilt({
     <motion.div
       ref={ref}
       className={cn("relative perspective", className)}
-      style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
+      // 🧱 Flat transform: children are 2D, so the card's rounded clipping stays intact.
+      style={{ rotateX: rx, rotateY: ry, transformStyle: "flat" }}
       onPointerMove={onMove}
       onPointerLeave={() => {
         rx.set(0);

@@ -19,7 +19,8 @@ export function ProductCard({
   index?: number;
 }) {
   return (
-    <Tilt max={6} className="h-full">
+    // 🔲 Same 28px radius as the card, so the hover glare never shows square corners.
+    <Tilt max={6} className="h-full rounded-[28px]">
       <MotionArticle
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
