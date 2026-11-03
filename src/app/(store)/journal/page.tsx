@@ -8,6 +8,7 @@ import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/pr
 import { journal } from "@/lib/data/content";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/journal" },
   title: "ژورنال نیر‌ی",
   description:
     "یادداشت‌های کارگاه ساعت‌سازی نیر‌ی: فرهنگ زمان، ساخت صفحه، لوکسِ آرام و پشت‌صحنه‌ی ساخت ساعت‌های مکانیکی.",

@@ -9,6 +9,7 @@ import { Reveal, SplitWords } from "@/components/motion/primitives";
 import { FaqSection } from "@/components/sections/faq-section";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "تماس و رزرو بازدید",
   description:
     "رزرو وقتِ بازدید از گالری ساعت نیر‌ی در خیابان فرشته‌ی تهران، مشاوره‌ی خرید، سرویس و پرسش‌های گارانتی.",

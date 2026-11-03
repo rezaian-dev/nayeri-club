@@ -10,6 +10,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { Parallax, Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion/primitives";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "درباره‌ی ما",
   description:
     "پنجاه سال وسواس؛ از کارگاه سه‌میزه‌ی استاد حسن نیر‌ی در بازار تهران تا گالری فرشته و شبکه‌ی جهانی نیر‌ی.",

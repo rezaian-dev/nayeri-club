@@ -51,11 +51,14 @@ export async function generateMetadata({
 
   return {
     title: `${product.name} — ${product.collection}`,
+    alternates: { canonical: `/collections/${product.slug}` },
     description: product.description,
     openGraph: {
       title: `${product.name} | NAYERI`,
       description: product.description,
       type: "website",
+      // 🖼️ Product photo for link previews (replaces the default card on this page).
+      images: [{ url: `/images/products/${product.slug}.png`, alt: product.name }],
     },
   };
 }

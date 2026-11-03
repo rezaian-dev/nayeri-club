@@ -26,6 +26,7 @@ export async function generateMetadata({
   if (!post) return { title: "یادداشت یافت نشد" };
   return {
     title: post.title,
+    alternates: { canonical: `/journal/${post.slug}` },
     description: post.excerpt,
   };
 }

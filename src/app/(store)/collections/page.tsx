@@ -10,6 +10,7 @@ import { products } from "@/lib/data/content";
 import { toFa } from "@/lib/utils";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/collections" },
   title: "مجموعه‌ی ساعت‌ها",
   description:
     "هشت قطعه‌ی برگزیده‌ی گالری نیر‌ی: از هریتیج ۱۹۷۴ تا آبسیدین کرونو. جست‌وجو، فیلتر و مقایسه‌ی مشخصات کامل.",

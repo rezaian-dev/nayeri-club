@@ -13,6 +13,7 @@ import { CtaBand } from "@/components/sections/cta-band";
 import { SectionBand } from "@/components/sections/section-heading";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "گالری ساعت نیر‌ی | زمان، ساخته‌ی دست",
   description:
     "گالری ساعت نیر‌ی از ۱۳۵۲ — ساعت‌های مکانیکی دست‌ساز با قاب‌های پرداخت‌شده، حرکت‌های تنظیم‌شده در شش موقعیت و پنج سال گارانتی بین‌المللی.",
