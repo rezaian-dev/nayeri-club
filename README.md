@@ -1,5 +1,7 @@
 # نیری کلاب
 
+![بنر نیری کلاب](docs/banner.png)
+
 > فروشگاه ساعت لوکس با رابط شیشه‌ای، داشبورد ادمین راست‌به‌چپ، API با Express 5 و اپلیکیشن اندروید با Capacitor.
 
 [![Next.js](https://img.shields.io/badge/Next.js-16.5-black?logo=nextdotjs)](https://nextjs.org)
