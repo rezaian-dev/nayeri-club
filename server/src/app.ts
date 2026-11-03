@@ -87,6 +87,10 @@ export function createApp() {
     }
     // Body-parser errors (malformed JSON, oversized body) carry their own 4xx status.
     const status = (error as { status?: number }).status;
+    if (status === 413) {
+      res.status(413).json({ ok: false, message: "حجم درخواست بیش از حد است." });
+      return;
+    }
     if (status && status >= 400 && status < 500) {
       res.status(status).json({ ok: false, message: "بدنه‌ی درخواست معتبر نیست." });
       return;
