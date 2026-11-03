@@ -79,8 +79,12 @@ export function createApp() {
 
   // 🧯 Central error handler. Never leaks stack traces to clients.
   // Express identifies error handlers by their four-argument signature, so `next` stays.
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  app.use((error: Error, _req: Request, res: Response, _next: NextFunction) => {
+  app.use((error: Error, _req: Request, res: Response, next: NextFunction) => {
+    // 📤 Headers already sent: hand the error back to Express to close the connection.
+    if (res.headersSent) {
+      next(error);
+      return;
+    }
     // Body-parser errors (malformed JSON, oversized body) carry their own 4xx status.
     const status = (error as { status?: number }).status;
     if (status && status >= 400 && status < 500) {
