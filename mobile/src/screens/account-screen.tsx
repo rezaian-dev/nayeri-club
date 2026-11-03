@@ -68,10 +68,10 @@ function AuthForm({ onDone }: { onDone: () => void }) {
       </header>
 
       <div className="chips" role="tablist" aria-label="نوع ورود">
-        <button type="button" role="tab" className="chip" aria-selected={mode === "signin"} aria-pressed={mode === "signin"} onClick={() => setMode("signin")}>
+        <button type="button" role="tab" className="chip" aria-selected={mode === "signin"} onClick={() => setMode("signin")}>
           ورود
         </button>
-        <button type="button" role="tab" className="chip" aria-selected={mode === "signup"} aria-pressed={mode === "signup"} onClick={() => setMode("signup")}>
+        <button type="button" role="tab" className="chip" aria-selected={mode === "signup"} onClick={() => setMode("signup")}>
           عضویت
         </button>
       </div>
