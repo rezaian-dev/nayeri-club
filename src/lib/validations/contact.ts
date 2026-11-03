@@ -17,33 +17,33 @@ export function normalizeDigits(value: string) {
 
 export const contactSchema = z.object({
   name: z
-    .string()
+    .string({ error: "نام را وارد کنید." })
     .trim()
-    .min(3, { message: "نام باید حداقل ۳ حرف باشد." })
-    .max(60, { message: "نام نمی‌تواند بیشتر از ۶۰ حرف باشد." }),
+    .min(3, { error: "نام باید حداقل ۳ حرف باشد." })
+    .max(60, { error: "نام نمی‌تواند بیشتر از ۶۰ حرف باشد." }),
   email: z
-    .string()
+    .string({ error: "ایمیل را وارد کنید." })
     .trim()
-    .min(1, { message: "ایمیل الزامی است." })
-    .email({ message: "یک ایمیل معتبر وارد کنید." }),
+    .min(1, { error: "ایمیل الزامی است." })
+    .pipe(z.email({ error: "یک ایمیل معتبر وارد کنید." })),
   phone: z
-    .string()
+    .string({ error: "شماره‌ی تماس را وارد کنید." })
     .trim()
-    .min(1, { message: "شماره‌ی تماس الزامی است." })
+    .min(1, { error: "شماره‌ی تماس الزامی است." })
     .refine((value) => /^(\+?98|0)?9\d{9}$/.test(normalizeDigits(value).replace(/[\s-]/g, "")), {
-      message: "شماره‌ی موبایل معتبر نیست (مثال: ۰۹۱۲۳۴۵۶۷۸۹).",
+      error: "شماره‌ی موبایل معتبر نیست (مثال: ۰۹۱۲۳۴۵۶۷۸۹).",
     }),
   topic: z.enum(["visit", "advice", "service", "warranty", "other"], {
-    message: "یک موضوع را انتخاب کنید.",
+    error: "یک موضوع را انتخاب کنید.",
   }),
   preferredDate: z.string().trim().max(40).optional(),
   message: z
-    .string()
+    .string({ error: "پیام را وارد کنید." })
     .trim()
-    .min(10, { message: "پیام باید حداقل ۱۰ حرف باشد." })
-    .max(1200, { message: "پیام نمی‌تواند بیشتر از ۱۲۰۰ حرف باشد." }),
-  consent: z.boolean().refine((value) => value === true, {
-    message: "برای ارسال، تأیید قوانین لازم است.",
+    .min(10, { error: "پیام باید حداقل ۱۰ حرف باشد." })
+    .max(1200, { error: "پیام نمی‌تواند بیشتر از ۱۲۰۰ حرف باشد." }),
+  consent: z.boolean({ error: "برای ارسال، تأیید قوانین لازم است." }).refine((value) => value === true, {
+    error: "برای ارسال، تأیید قوانین لازم است.",
   }),
 });
 

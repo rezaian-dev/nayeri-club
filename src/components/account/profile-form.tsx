@@ -28,7 +28,7 @@ import { Input } from "@/components/ui/input";
 
 const profileSchema = z.object({
   name: z.string().min(3, "نام و نام خانوادگی را کامل وارد کنید"),
-  email: z.string().email("ایمیل معتبر نیست"),
+  email: z.email("ایمیل معتبر نیست"),
   phone: z.string().min(10, "شماره‌ی همراه معتبر نیست"),
   city: z.string().min(2, "شهر را وارد کنید"),
 });

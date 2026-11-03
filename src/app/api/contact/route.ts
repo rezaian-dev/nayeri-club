@@ -1,5 +1,6 @@
 // 📬 Contact form endpoint: rate-limited, size-capped, validated with zod.
 import { NextResponse } from "next/server";
+import { z } from "zod";
 
 import { clientIp, rateLimit } from "@/lib/rate-limit";
 import { contactSchema, contactTopics } from "@/lib/validations/contact";
@@ -41,7 +42,7 @@ export async function POST(request: Request) {
       {
         ok: false,
         message: "اطلاعات ارسال‌شده معتبر نیست.",
-        errors: parsed.error.flatten().fieldErrors,
+        errors: z.flattenError(parsed.error).fieldErrors,
       },
       { status: 422 },
     );
