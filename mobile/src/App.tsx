@@ -25,7 +25,9 @@ export function App() {
 
   // 🔁 Keep the latest view in a ref so the native back listener never goes stale.
   const viewRef = useRef(view);
-  viewRef.current = view;
+  useEffect(() => {
+    viewRef.current = view;
+  }, [view]);
 
   const finishIntro = useCallback(() => setIntroDone(true), []);
 
