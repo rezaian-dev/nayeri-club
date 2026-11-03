@@ -15,7 +15,7 @@
     "@ant-design/nextjs-registry": "^1.3.0",
     "@better-auth/core": "^1.7.31",
     "@better-auth/mongo-adapter": "^1.7.31",
-    "@hookform/resolvers": "^7.0.25",
+    "@hookform/resolvers": "^7.0.26",
     "@radix-ui/react-accordion": "^1.3.6",
     "@radix-ui/react-dialog": "^1.3.6",
     "@radix-ui/react-label": "^2.1.21",
@@ -47,7 +47,6 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",
-    "@tailwindcss/turbopack": "^4",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.6",
     "@types/node": "^20",
