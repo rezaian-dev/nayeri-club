@@ -18,6 +18,7 @@ export const config = {
   /** Browser origins allowed to call the API (website dev server, Android WebView). */
   corsOrigins: list(process.env.API_CORS_ORIGINS, [
     "http://localhost:3000",
+    "http://localhost:5173", // 🧪 mobile app dev server
     "https://localhost",
     "capacitor://localhost",
   ]),
