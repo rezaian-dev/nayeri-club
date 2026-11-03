@@ -83,6 +83,13 @@ describe("health and routing", () => {
 });
 
 describe("catalogue", () => {
+  it("lists collection chips", async () => {
+    const res = await call("/api/collections");
+    assert.equal(res.status, 200);
+    assert.ok(Array.isArray(res.body.collections));
+    assert.ok(res.body.collections.length > 0);
+  });
+
   it("lists all products", async () => {
     const res = await call("/api/products");
     assert.equal(res.status, 200);
@@ -130,6 +137,43 @@ describe("contact", () => {
       body: "{bad",
     });
     assert.equal(res.status, 400);
+  });
+
+  it("rejects non-JSON bodies with 415", async () => {
+    const res = await call("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "text/plain" },
+      body: "hello",
+    });
+    assert.equal(res.status, 415);
+    assert.equal(res.body.ok, false);
+  });
+
+  it("rejects bodies over 32 kB with 413", async () => {
+    const res = await call("/api/contact", json({ message: "x".repeat(40 * 1024) }));
+    assert.equal(res.status, 413);
+    assert.equal(res.body.ok, false);
+  });
+
+  it("throttles bursts with 429 after the contact budget is spent", async () => {
+    // A fresh app has its own limiter, so this test cannot starve the others.
+    const isolated = createApp().listen(0, "127.0.0.1");
+    await new Promise<void>((resolve) => isolated.once("listening", () => resolve()));
+    const { port } = isolated.address() as AddressInfo;
+    try {
+      let last = 0;
+      for (let i = 0; i < 21; i++) {
+        const response = await fetch(`http://127.0.0.1:${port}/api/contact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Origin: ORIGIN },
+          body: "{}",
+        });
+        last = response.status;
+      }
+      assert.equal(last, 429);
+    } finally {
+      isolated.close();
+    }
   });
 
   it("acknowledges a valid message", async () => {
