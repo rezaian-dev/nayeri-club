@@ -7,6 +7,7 @@ import { AccountShell } from "@/components/account/account-shell";
 import { AuthPanel } from "@/components/auth/auth-panel";
 
 export const metadata: Metadata = {
+  robots: { index: false, follow: false },
   title: "پنل کاربری نیر‌ی کلاب",
   description:
     "سفارش‌ها، گارانتی و سرویس، علاقه‌مندی‌ها، اعلان‌ها و تنظیمات حساب عضویت گالری ساعت نیر‌ی.",
