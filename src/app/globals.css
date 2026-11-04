@@ -52,12 +52,14 @@
   --metal-c: #10151f;
 
   /* ambient background strength */
-  --wash-1: rgba(90, 76, 230, 0.05);
-  --wash-2: rgba(11, 148, 168, 0.035);
-  --blob-1: 0.14;
-  --blob-2: 0.11;
-  --blob-3: 0.08;
-  --spot: 0.05;
+  --wash-1: rgba(90, 76, 230, 0.1);
+  --wash-2: rgba(11, 148, 168, 0.08);
+  --blob-1: 0.3;
+  --blob-2: 0.24;
+  --blob-3: 0.18;
+  --spot: 0.09;
+  --prism: 0.4;
+  --dial: 0.32;
   --grid-alpha: 0.55;
   --tint-plain: rgba(70, 82, 110, 0.085);
   --tint-iris: rgba(84, 70, 220, 0.085);
@@ -111,6 +113,8 @@
   --blob-2: 0.42;
   --blob-3: 0.3;
   --spot: 0.1;
+  --prism: 0.26;
+  --dial: 0.3;
   --grid-alpha: 0.85;
   --tint-plain: rgba(170, 182, 212, 0.05);
   --tint-iris: rgba(139, 125, 255, 0.075);
