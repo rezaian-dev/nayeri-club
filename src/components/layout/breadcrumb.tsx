@@ -15,7 +15,7 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
   const last = items.length - 1;
   return (
     <nav aria-label="مسیر صفحه" className={cn("min-w-0", className)}>
-      <ol className="inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-2xl border border-border/70 bg-card/55 p-1 text-[12.5px] shadow-[0_10px_30px_-22px_rgba(0,0,0,0.7)] backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ol className="inline-flex max-w-full items-center gap-0.5 overflow-x-auto rounded-xl border border-border/70 bg-card/55 p-1 text-[12.5px] shadow-[0_10px_30px_-22px_rgba(0,0,0,0.7)] backdrop-blur-md [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <li className="flex shrink-0">
           <Link
             href="/"
@@ -31,14 +31,14 @@ export function Breadcrumb({ items, className }: { items: Crumb[]; className?: s
             {i < last && item.href ? (
               <Link
                 href={item.href}
-                className="max-w-[12rem] truncate rounded-xl px-2.5 py-1 text-muted-foreground transition-colors duration-200 hover:bg-foreground/5 hover:text-foreground"
+                className="max-w-[12rem] truncate rounded-lg px-2.5 py-1 text-muted-foreground transition-colors duration-200 hover:bg-foreground/5 hover:text-foreground"
               >
                 {item.label}
               </Link>
             ) : (
               <span
                 aria-current="page"
-                className="max-w-[14rem] truncate rounded-xl bg-[linear-gradient(120deg,rgba(139,125,255,0.20),rgba(79,227,240,0.12))] px-3 py-1 font-medium text-foreground ring-1 ring-inset ring-iris/25"
+                className="max-w-[14rem] truncate rounded-lg bg-[linear-gradient(120deg,rgba(139,125,255,0.20),rgba(79,227,240,0.12))] px-3 py-1 font-medium text-foreground ring-1 ring-inset ring-iris/25"
               >
                 {item.label}
               </span>

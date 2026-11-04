@@ -22,7 +22,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <a
             href="tel:+982122600000"
-            className="hidden items-center gap-2 rounded-xl border border-border px-3.5 py-2 text-[12px] text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground xl:flex"
+            className="hidden items-center gap-2 rounded-lg border border-border px-3.5 py-2 text-[12px] text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground xl:flex"
           >
             <Phone className="size-3.5" />
             <span dir="ltr" className="tnum">
