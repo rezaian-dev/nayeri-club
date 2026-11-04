@@ -34,8 +34,11 @@ type Mode = "sign-in" | "sign-up";
 /** Persian messages for the Better Auth error codes we expect here. */
 const errorMessages: Record<string, string> = {
   INVALID_EMAIL_OR_PASSWORD: "ایمیل یا رمز عبور درست نیست.",
-  USER_ALREADY_EXISTS: "این ایمیل قبلاً ثبت شده است. وارد شوید.",
+  USER_ALREADY_EXISTS: "این ایمیل قبلاً ثبت شده است.",
+  USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL: "این ایمیل قبلاً ثبت شده است.",
   INVALID_PASSWORD: "رمز عبور فعلی درست نیست.",
+  INVALID_ORIGIN: "نشانی سایت مجاز نیست. صفحه را تازه کنید.",
+  TOO_MANY_REQUESTS: "تلاش‌ها زیاد شد. کمی بعد دوباره امتحان کنید.",
 };
 
 export function AuthPanel() {
@@ -60,7 +63,8 @@ export function AuthPanel() {
 
   const finish = (error: { code?: string; message?: string } | null, fallback: string) => {
     if (error) {
-      setServerError(errorMessages[error.code ?? ""] ?? error.message ?? fallback);
+      // Show only our Persian messages; raw server text stays out of the UI.
+      setServerError(errorMessages[error.code ?? ""] ?? fallback);
       setBusy(false);
       return;
     }

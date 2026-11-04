@@ -5,10 +5,16 @@ import { nextCookies } from "better-auth/next-js";
 
 import { db, mongoClient } from "@/lib/db";
 
-const allowedHosts = (process.env.BETTER_AUTH_ALLOWED_HOSTS ?? "localhost:*")
-  .split(",")
-  .map((host) => host.trim())
-  .filter(Boolean);
+// 🌐 Allowed hosts: local dev, the env override, and Vercel's own system variables.
+// Vercel sets VERCEL_PROJECT_PRODUCTION_URL on every deployment, so the production domain is always trusted.
+const allowedHosts = [
+  ...(process.env.BETTER_AUTH_ALLOWED_HOSTS ?? "localhost:*").split(","),
+  process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  process.env.VERCEL_URL,
+]
+  .map((host) => host?.trim() ?? "")
+  .filter(Boolean)
+  .filter((host, index, all) => all.indexOf(host) === index);
 
 export const auth = betterAuth({
   appName: "نیر‌ی کلاب",
