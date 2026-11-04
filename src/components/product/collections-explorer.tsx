@@ -59,80 +59,81 @@ export function CollectionsExplorer() {
 
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 sm:px-8">
-      {/* toolbar */}
-      <div className="sticky top-20 z-30 -mx-1 rounded-[24px] border border-border/80 bg-background/70 p-2.5 shadow-[0_20px_50px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:p-3">
-        <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-          {/* chips */}
-          <div className="hide-scrollbar -mx-1 flex items-center gap-1.5 overflow-x-auto px-1">
-            {collectionsChips.map((chip) => {
-              const active = category === chip.value;
-              return (
-                <button
-                  key={chip.value}
-                  onClick={() => setCategory(chip.value)}
-                  className={cn(
-                    "relative shrink-0 rounded-xl px-4 py-2 text-[12px] transition-colors duration-300",
-                    active ? "text-background" : "text-muted-foreground hover:text-foreground",
-                  )}
+      {/* toolbar: search and sort on one row, categories on their own scrollable row */}
+      <div className="flex flex-col gap-3 rounded-2xl border border-border/80 bg-background/75 p-3 shadow-[0_20px_50px_-40px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:sticky sm:top-20 sm:z-30 sm:p-4">
+        <div className="grid gap-2.5 sm:grid-cols-[minmax(0,1fr)_12rem]">
+          <div className="relative min-w-0">
+            <Search
+              aria-hidden
+              className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="جست‌وجو در مجموعه…"
+              aria-label="جست‌وجو در مجموعه"
+              className="h-11 ps-10 pe-10 text-[13px] [&::-webkit-search-cancel-button]:appearance-none"
+            />
+            <AnimatePresence>
+              {query && (
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.8 }}
+                  onClick={() => setQuery("")}
+                  aria-label="پاک‌کردن جست‌وجو"
+                  className="absolute end-2 top-1/2 grid size-7 -translate-y-1/2 place-items-center rounded-full bg-secondary text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {active && (
-                    <motion.span
-                      layoutId="chip-active"
-                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
-                      className="absolute inset-0 -z-10 rounded-xl bg-foreground"
-                    />
-                  )}
-                  {chip.label}
-                </button>
-              );
-            })}
+                  <X className="size-3.5" />
+                </motion.button>
+              )}
+            </AnimatePresence>
           </div>
 
-          <div className="flex items-center gap-2">
-            <div className="relative flex-1 lg:w-56">
-              <Search className="pointer-events-none absolute right-3.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="جست‌وجو در مجموعه…"
-                aria-label="جست‌وجو در مجموعه"
-                className="h-10 rounded-xl pr-9 pl-9 text-[12px]"
-              />
-              <AnimatePresence>
-                {query && (
-                  <motion.button
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.8 }}
-                    onClick={() => setQuery("")}
-                    aria-label="پاک‌کردن جست‌وجو"
-                    className="absolute left-2.5 top-1/2 grid size-6 -translate-y-1/2 place-items-center rounded-full bg-secondary text-muted-foreground hover:text-foreground"
-                  >
-                    <X className="size-3" />
-                  </motion.button>
+          <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
+            <SelectTrigger className="h-11 w-full text-[13px]" aria-label="ترتیب نمایش">
+              <span className="flex items-center gap-2">
+                <SlidersHorizontal className="size-4 text-muted-foreground" />
+                <SelectValue />
+              </span>
+            </SelectTrigger>
+            <SelectContent align="end">
+              {(Object.keys(sortLabels) as Sort[]).map((key) => (
+                <SelectItem key={key} value={key}>
+                  {sortLabels[key]}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+
+        <div className="hide-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 py-0.5">
+          {collectionsChips.map((chip) => {
+            const active = category === chip.value;
+            return (
+              <button
+                key={chip.value}
+                type="button"
+                aria-pressed={active}
+                onClick={() => setCategory(chip.value)}
+                className={cn(
+                  "relative inline-flex h-9 shrink-0 items-center rounded-lg px-4 text-[13px] font-medium transition-colors duration-300",
+                  active ? "text-background" : "text-muted-foreground hover:bg-secondary hover:text-foreground",
                 )}
-              </AnimatePresence>
-            </div>
-
-            <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
-              <SelectTrigger
-                className="h-10 w-[9.5rem] rounded-xl text-[12px]"
-                aria-label="ترتیب نمایش"
               >
-                <span className="flex items-center gap-1.5">
-                  <SlidersHorizontal className="size-3.5 text-muted-foreground" />
-                  <SelectValue />
-                </span>
-              </SelectTrigger>
-              <SelectContent align="end">
-                {(Object.keys(sortLabels) as Sort[]).map((key) => (
-                  <SelectItem key={key} value={key}>
-                    {sortLabels[key]}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+                {active && (
+                  <motion.span
+                    layoutId="chip-active"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                    className="absolute inset-0 -z-10 rounded-lg bg-foreground"
+                  />
+                )}
+                {chip.label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
