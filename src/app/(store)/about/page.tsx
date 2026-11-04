@@ -203,8 +203,8 @@ export default function AboutPage() {
 
         <Stagger className="mt-8 grid gap-4 sm:grid-cols-3">
           {team.map((member) => (
-            <StaggerItem key={member.name}>
-              <div className="group relative overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 text-center backdrop-blur-sm transition-colors hover:border-foreground/20">
+            <StaggerItem key={member.name} className="h-full">
+              <div className="group relative h-full overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 text-center backdrop-blur-sm transition-colors hover:border-foreground/20">
                 <span className="mx-auto grid size-16 place-items-center rounded-full border border-border bg-[linear-gradient(150deg,color-mix(in_oklab,var(--iris)_26%,transparent),color-mix(in_oklab,var(--aqua)_16%,transparent))] text-[15px] font-semibold transition-transform duration-500 group-hover:scale-105">
                   {member.initials}
                 </span>
