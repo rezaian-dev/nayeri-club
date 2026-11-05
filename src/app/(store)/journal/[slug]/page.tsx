@@ -45,7 +45,6 @@ export default async function JournalPostPage({
 
   return (
     <article className="relative pt-24 sm:pt-28">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--iris)_14%,transparent),transparent)]" />
 
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
         <Breadcrumb items={[{ label: "ژورنال", href: "/journal" }, { label: post.title }]} className="mb-8" />
@@ -122,7 +121,7 @@ export default async function JournalPostPage({
 
         <div className="flex flex-wrap items-center justify-between gap-4 pb-10">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-full border border-border bg-[linear-gradient(150deg,color-mix(in_oklab,var(--iris)_26%,transparent),color-mix(in_oklab,var(--aqua)_16%,transparent))] text-[11px] font-semibold">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-[linear-gradient(150deg,color-mix(in_oklab,var(--iris)_26%,transparent),color-mix(in_oklab,var(--aqua)_16%,transparent))] text-[11px] font-semibold">
               ن
             </span>
             <div className="leading-tight">

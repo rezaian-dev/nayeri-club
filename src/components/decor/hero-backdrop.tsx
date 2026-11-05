@@ -7,8 +7,8 @@ export function HeroBackdrop() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
       {/* 🌌 two drifting light fields */}
-      <div className="absolute -start-40 -top-48 size-[52rem] animate-drift rounded-full bg-[radial-gradient(closest-side,rgb(124_108_255/0.42),rgb(124_108_255/0.08)_60%,transparent)]" />
-      <div className="absolute -bottom-56 -end-48 size-[48rem] animate-drift-slow rounded-full bg-[radial-gradient(closest-side,rgb(190_200_230/0.16),transparent_70%)]" />
+      <div className="absolute -start-40 -top-48 size-[52rem] animate-drift bg-[radial-gradient(closest-side,rgb(124_108_255/0.42),rgb(124_108_255/0.08)_60%,transparent)]" />
+      <div className="absolute -bottom-56 -end-48 size-[48rem] animate-drift-slow bg-[radial-gradient(closest-side,rgb(190_200_230/0.16),transparent_70%)]" />
 
       {/* 📐 fine light grid, faded toward the edges */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,rgb(255_255_255/0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgb(255_255_255/0.035)_1px,transparent_1px)] bg-[size:72px_72px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_72%)]" />

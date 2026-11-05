@@ -77,7 +77,7 @@ export function Footer() {
                   aria-label={label}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.94 }}
-                  className="grid size-10 place-items-center rounded-full border border-border bg-card/50 text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
+                  className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-card/50 text-muted-foreground transition-colors hover:border-foreground/25 hover:text-foreground"
                 >
                   <Icon className="size-4" />
                 </MotionA>

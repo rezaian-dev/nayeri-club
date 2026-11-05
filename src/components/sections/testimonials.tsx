@@ -96,7 +96,7 @@ export function Testimonials() {
                 </blockquote>
                 <figcaption className="mt-6 flex items-center justify-between border-t border-border/70 pt-4">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-full border border-border bg-[linear-gradient(150deg,color-mix(in_oklab,var(--iris)_28%,transparent),color-mix(in_oklab,var(--aqua)_18%,transparent))] text-[11px] font-semibold">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-full border border-border bg-[linear-gradient(150deg,color-mix(in_oklab,var(--iris)_28%,transparent),color-mix(in_oklab,var(--aqua)_18%,transparent))] text-[11px] font-semibold">
                       {t.initials}
                     </span>
                     <div className="leading-tight">

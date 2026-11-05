@@ -66,7 +66,6 @@ export default function AboutPage() {
       {/* hero */}
       <section className="relative mx-auto max-w-6xl px-5 pb-8 pt-28 sm:px-8 sm:pt-32 lg:pt-36">
         <Breadcrumb items={[{ label: "درباره‌ی ما" }]} className="mb-8" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--orchid)_14%,transparent),transparent)]" />
 
         <div className="grid gap-10 lg:grid-cols-[1.35fr_0.65fr] lg:items-end lg:gap-14">
           <div>

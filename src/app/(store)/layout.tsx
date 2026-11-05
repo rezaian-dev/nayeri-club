@@ -4,10 +4,11 @@ import { Footer } from "@/components/layout/footer";
 import { MobileDock } from "@/components/layout/mobile-dock";
 import { ScrollProgress } from "@/components/motion/primitives";
 import { IntroSplash } from "@/components/layout/intro-splash";
+import { PageBackdrop } from "@/components/decor/page-backdrop";
 
 /**
  * Public storefront shell. Everything that belongs to the visitor-facing site
- * lives here — the ambient background, the header, the footer and the mobile
+ * lives here — the ambient backdrop, the header, the footer and the mobile
  * dock. The admin panel has its own shell so it never renders the storefront
  * chrome (and never flashes it while navigating between the two).
  */
@@ -22,6 +23,7 @@ export default function SiteLayout({
       >
         رفتن به محتوای اصلی
       </a>
+      <PageBackdrop />
       <IntroSplash />
       <ScrollProgress />
       <Header />
