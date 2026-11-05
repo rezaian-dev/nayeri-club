@@ -19,7 +19,7 @@ export function ArticleShare({ title }: { title: string }) {
   const share = React.useCallback(
     (kind: "telegram" | "whatsapp" | "rubika" | "copy") => {
       const url = typeof window !== "undefined" ? window.location.href : "";
-      const text = `${title}، ژورنال نیر‌ی`;
+      const text = `${title} — ژورنال نیر‌ی`;
       if (kind === "telegram") {
         window.open(`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`, "_blank", "noopener");
         return;
@@ -32,7 +32,7 @@ export function ArticleShare({ title }: { title: string }) {
         ?.writeText(url)
         .then(() =>
           toast.success(
-            kind === "rubika" ? "پیوند کپی شد، در روبیکا هم‌رسانی کنید" : "پیوند یادداشت کپی شد",
+            kind === "rubika" ? "پیوند کپی شد — در روبیکا هم‌رسانی کنید" : "پیوند یادداشت کپی شد",
           ),
         )
         .catch(() => toast.error("کپی پیوند ممکن نشد"));
@@ -57,7 +57,7 @@ export function ArticleShare({ title }: { title: string }) {
           onClick={() => share(key)}
           aria-label={label}
           title={label}
-          className="grid size-11 sm:size-9 place-items-center rounded-full border border-border bg-background/50 text-muted-foreground transition-all duration-300 hover:scale-110 hover:border-transparent hover:bg-iris hover:text-white"
+          className="grid size-11 sm:size-9 place-items-center rounded-full border border-border bg-background/50 text-muted-foreground transition-all duration-300 hover:scale-110 hover:border-transparent hover:bg-[linear-gradient(120deg,var(--iris),var(--aqua))] hover:text-white"
         >
           <Icon className="size-4" />
         </button>

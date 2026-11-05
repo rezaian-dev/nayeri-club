@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { WarrantyBoard } from "@/components/account/boards";
 
-export const metadata: Metadata = { title: "گارانتی و سرویس، پنل کاربری" };
+export const metadata: Metadata = { title: "گارانتی و سرویس — پنل کاربری" };
 
 export default function AccountWarrantyPage() {
   return (

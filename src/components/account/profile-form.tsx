@@ -303,7 +303,7 @@ export function ProfileForm() {
                     id: `a${prev.length + 1}-${Date.now()}`,
                     label: draftLabel.trim(),
                     detail: draftDetail.trim(),
-                    postal: "، ",
+                    postal: "—",
                   },
                 ]);
                 setDraftLabel("");

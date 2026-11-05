@@ -3,6 +3,7 @@ import { Cormorant_Garamond, Vazirmatn } from "next/font/google";
 import "./globals.css";
 
 import { MotionProvider } from "@/components/providers/motion-provider";
+import { GlassLight } from "@/components/decor/glass-light";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -23,7 +24,7 @@ const latinSerif = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL("https://nayeri.watch"),
   title: {
-    default: "گالری ساعت نیر‌ی | NAYERI، زمان، ساخته‌ی دست",
+    default: "گالری ساعت نیر‌ی | NAYERI — زمان، ساخته‌ی دست",
     template: "%s | گالری ساعت نیر‌ی",
   },
   description:
@@ -42,13 +43,13 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     title: "گالری ساعت نیر‌ی | NAYERI",
     description:
-      "پنجاه سال وسواس روی مچ شما، ساعت‌های مکانیکی نیر‌ی، ساخته‌شده در تهران.",
+      "پنجاه سال وسواس روی مچ شما — ساعت‌های مکانیکی نیر‌ی، ساخته‌شده در تهران.",
     siteName: "NAYERI",
   },
   twitter: {
     card: "summary_large_image",
     title: "گالری ساعت نیر‌ی | NAYERI",
-    description: "ساعت‌های مکانیکی نیر‌ی، زمان، ساخته‌ی دست.",
+    description: "ساعت‌های مکانیکی نیر‌ی — زمان، ساخته‌ی دست.",
   },
   applicationName: "NAYERI",
   category: "shopping",
@@ -89,6 +90,7 @@ export default function RootLayout({
               {children}
               <Toaster />
             </TooltipProvider>
+            <GlassLight />
           </MotionProvider>
         </ThemeProvider>
       </body>

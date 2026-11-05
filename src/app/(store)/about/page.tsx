@@ -56,7 +56,7 @@ const team = [
     initials: "م.ک",
     name: "مهدی کاشانی",
     role: "ساعت‌ساز ارشد",
-    note: "۳۸ ساعت تنظیم در شش موقعیت، برای هر کالیبر، بدون استثنا.",
+    note: "۳۸ ساعت تنظیم در شش موقعیت، برای هر کالیبر — بدون استثنا.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
             <Reveal>
               <Badge variant="accent" className="gap-2">
                 <Sparkles className="size-3" />
-                از ۱۳۵۲، تهران
+                از ۱۳۵۲ — تهران
               </Badge>
             </Reveal>
             <h1 className="mt-5 max-w-3xl text-[2.3rem] font-semibold leading-[1.26] tracking-tight sm:text-5xl lg:text-[3.4rem]">
@@ -129,7 +129,7 @@ export default function AboutPage() {
                 «ساعتِ خوب، ساعتِ گران نیست؛ ساعتی است که بیست سال بعد هم بتوان
                 تعمیرش کرد.»
                 <footer className="mt-3 text-[11px] text-muted-foreground">
-، حسن نیر‌ی، بنیان‌گذار
+                  — حسن نیر‌ی، بنیان‌گذار
                 </footer>
               </blockquote>
             </div>
@@ -151,7 +151,7 @@ export default function AboutPage() {
           </Reveal>
           <h2 className="mx-auto mt-4 max-w-xl text-3xl font-semibold leading-[1.35] tracking-tight sm:text-[2.5rem]">
             <SplitWords text="پنج نقطه از" />{" "}
-            <SplitWords text="پنجاه سال" />
+            <SplitWords text="پنجاه سال" wordClassName="text-metal" />
           </h2>
         </div>
         <Timeline />
@@ -175,7 +175,8 @@ export default function AboutPage() {
         <Stagger className="mt-10 grid gap-4 sm:grid-cols-2">
           {values.map(({ Icon, title, text }) => (
             <StaggerItem key={title}>
-              <div className="group relative h-full overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 backdrop-blur-sm transition-all duration-500 hover:border-foreground/20">
+              <div className="group relative h-full overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-foreground/20">
+                <div className="pointer-events-none absolute -right-10 -top-10 size-32 rounded-full bg-iris/10 blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <span className="grid size-11 place-items-center rounded-2xl border border-border bg-background/50 text-iris transition-transform duration-500 group-hover:scale-110">
                   <Icon className="size-5" />
                 </span>
@@ -192,7 +193,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-[2.2rem]">
             <SplitWords text="دست‌هایی که" />{" "}
-            <SplitWords text="می‌سازند" />
+            <SplitWords text="می‌سازند" wordClassName="text-metal" />
           </h2>
           <p className="max-w-xs text-[12px] leading-7 text-muted-foreground">
             تیمِ کوچکِ ما عمداً کوچک مانده است؛ هر ساعت باید از دستِ یک انسانِ مشخص

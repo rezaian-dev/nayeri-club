@@ -91,7 +91,7 @@ function Bars({ bars, active }: { bars: Chapter["bars"]; active: boolean }) {
               initial={{ width: 0 }}
               animate={{ width: active ? `${bar.value}%` : 0 }}
               transition={{ duration: 1, delay: 0.15 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="h-full rounded-xl bg-iris"
+              className="h-full rounded-xl bg-[linear-gradient(90deg,var(--iris),var(--aqua))]"
             />
           </div>
         </div>
@@ -115,6 +115,7 @@ export function Anatomy() {
         <div className="relative grid gap-10 p-6 sm:p-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-6 lg:p-14">
           {/* watch stage */}
           <div className="relative order-2 mx-auto w-full max-w-[22rem] lg:order-1">
+            <div className="absolute inset-8 -z-10 rounded-full bg-iris/20 blur-3xl" />
             <AnimatePresence mode="wait">
               <motion.div
                 key={active.value}

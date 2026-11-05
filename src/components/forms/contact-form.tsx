@@ -258,7 +258,7 @@ export function ContactForm() {
                       <FormLabel>تاریخِ ترجیحی برای بازدید</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="مثلاً ۱۴۰۵/۰۶/۱۲، یا خالی بگذارید"
+                          placeholder="مثلاً ۱۴۰۵/۰۶/۱۲ — یا خالی بگذارید"
                           className="tnum"
                           inputMode="numeric"
                           {...field}

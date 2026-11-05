@@ -93,7 +93,7 @@ export function Logo({
     <span className={cn("group flex items-center gap-2.5", className)}>
       <LogoMark className="size-10 shrink-0 transition-transform duration-500 group-hover:rotate-6" />
       <span className="flex flex-col leading-none">
-        <span className="font-latin text-[16.5px] font-semibold tracking-[0.44em] text-foreground">
+        <span className="font-latin text-[16.5px] font-semibold tracking-[0.44em] text-metal">
           NAYERI
         </span>
         <span className="mt-1 text-[11px] tracking-[0.2em] text-muted-foreground">

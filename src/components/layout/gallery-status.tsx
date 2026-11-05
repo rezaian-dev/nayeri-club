@@ -36,12 +36,12 @@ export function GalleryStatus() {
         dir="ltr"
         className="mt-3 font-latin text-3xl font-light tracking-[0.10em] tnum text-foreground"
       >
-        {now ? `${toFa(pad(now.getHours()))}:${toFa(pad(now.getMinutes()))}:${toFa(pad(now.getSeconds()))}` : "، :، :، "}
+        {now ? `${toFa(pad(now.getHours()))}:${toFa(pad(now.getMinutes()))}:${toFa(pad(now.getSeconds()))}` : "—:—:—"}
       </p>
 
       <p className="mt-2 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
         <MapPin className="size-3" />
-        تهران، خیابان فرشته، شنبه تا پنجشنبه ۱۱ تا ۲۰
+        تهران، خیابان فرشته — شنبه تا پنجشنبه ۱۱ تا ۲۰
       </p>
     </div>
   );

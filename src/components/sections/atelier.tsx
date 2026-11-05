@@ -35,7 +35,7 @@ export function Atelier() {
             <div className="group relative overflow-hidden rounded-[32px] border border-border">
               <Image
                 src="/images/atelier.jpg"
-                alt="کارگاه ساعت‌سازی نیر‌ی، مونتاژ دستی حرکت مکانیکی"
+                alt="کارگاه ساعت‌سازی نیر‌ی — مونتاژ دستی حرکت مکانیکی"
                 width={1200}
                 height={800}
                 className="h-[380px] w-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.06] sm:h-[460px]"
@@ -90,10 +90,11 @@ export function Atelier() {
         {/* copy side */}
         <div className="order-1 lg:order-2">
           <SectionHeading
+            eyebrow="کارگاه"
             title={
               <>
                 <SplitWords text="پنجاه سال" />{" "}
-                <SplitWords text="وسواس،" />{" "}
+                <SplitWords text="وسواس،" wordClassName="text-metal" />{" "}
                 <SplitWords text="روی یک میز" />
               </>
             }

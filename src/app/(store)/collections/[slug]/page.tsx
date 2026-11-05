@@ -50,7 +50,7 @@ export async function generateMetadata({
   if (!product) return { title: "قطعه یافت نشد" };
 
   return {
-    title: `${product.name}، ${product.collection}`,
+    title: `${product.name} — ${product.collection}`,
     alternates: { canonical: `/collections/${product.slug}` },
     description: product.description,
     openGraph: {

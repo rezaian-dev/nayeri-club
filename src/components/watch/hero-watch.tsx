@@ -43,7 +43,7 @@ export function HeroWatch({ className }: { className?: string }) {
   const hrDeg = h * 30 + m * 0.5;
 
   return (
-    <svg viewBox="0 -40 400 480" className={className} role="img" aria-label="ساعت مچی نیر‌ی، نمای زنده">
+    <svg viewBox="0 -40 400 480" className={className} role="img" aria-label="ساعت مچی نیر‌ی — نمای زنده">
       <defs>
         <linearGradient id="nw-strap" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#263159" />

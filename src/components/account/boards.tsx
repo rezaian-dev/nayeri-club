@@ -398,7 +398,7 @@ export function WarrantyBoard() {
                   <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-iris" />
                   <div>
                     <p className="text-[11.5px] font-medium">{h.title}</p>
-                    <p className="mt-0.5 text-[11.5px] text-muted-foreground">{h.date}، {h.note}</p>
+                    <p className="mt-0.5 text-[11.5px] text-muted-foreground">{h.date} — {h.note}</p>
                   </div>
                 </li>
               ))}

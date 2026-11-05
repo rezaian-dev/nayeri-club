@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { OrdersBoard } from "@/components/account/boards";
 
-export const metadata: Metadata = { title: "سفارش‌ها، پنل کاربری" };
+export const metadata: Metadata = { title: "سفارش‌ها — پنل کاربری" };
 
 export default function AccountOrdersPage() {
   return (

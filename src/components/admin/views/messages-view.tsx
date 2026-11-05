@@ -13,7 +13,7 @@ function Thread({ item }: { item: AdminMessage }) {
   return (
     <div className="flex h-full flex-col gap-5">
       <div className="flex items-center gap-3">
-        <Avatar size={48} className="bg-iris text-base">
+        <Avatar size={48} className="bg-[linear-gradient(120deg,var(--iris),var(--aqua))] text-base">
           {item.name.charAt(0)}
         </Avatar>
         <div className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ export function MessagesView() {
                     className={`flex w-full cursor-pointer items-start gap-3 border-b border-border px-4 py-3 text-start transition-colors last:border-0 ${isActive ? "bg-[rgba(139,125,255,0.12)]" : "hover:bg-foreground/[0.03]"}`}
                   >
                     <div className="relative shrink-0">
-                      <Avatar className="bg-iris">{item.name.charAt(0)}</Avatar>
+                      <Avatar className="bg-[linear-gradient(120deg,var(--iris),var(--aqua))]">{item.name.charAt(0)}</Avatar>
                       {item.unread && <span className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-card bg-iris" />}
                     </div>
                     <div className="min-w-0 flex-1">

@@ -104,12 +104,13 @@ export default async function JournalPostPage({
 
           <Reveal>
             <blockquote className="relative overflow-hidden rounded-[26px] border border-border bg-card/50 p-6 backdrop-blur-sm">
+              <div className="pointer-events-none absolute -right-8 -top-8 size-28 rounded-full bg-iris/15 blur-2xl" />
               <p className="relative text-[13.5px] leading-8 text-foreground/85">
                 «ساعتِ خوب چیزی است که وقتی به آن نگاه نمی‌کنید هم حضور دارد؛ مثل
                 ضربانِ قلبی که فقط در سکوت می‌شنوید.»
               </p>
               <footer className="relative mt-3 text-[11px] text-muted-foreground">
-، از یادداشت‌های کارگاه
+                — از یادداشت‌های کارگاه
               </footer>
             </blockquote>
           </Reveal>

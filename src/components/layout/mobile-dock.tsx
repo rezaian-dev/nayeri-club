@@ -29,6 +29,7 @@ export function MobileDock() {
           className="relative mx-auto max-w-md"
         >
           {/* soft glow under the glass plate (no hard-edged backdrop) */}
+          <div className="absolute inset-x-6 -bottom-3 -z-10 h-10 rounded-full bg-iris/30 blur-2xl" />
 
           {/* gradient border wrapper */}
           <div className="rounded-[27px] bg-[linear-gradient(160deg,color-mix(in_oklab,var(--iris)_50%,transparent),color-mix(in_oklab,var(--border)_80%,transparent)_45%,color-mix(in_oklab,var(--aqua)_40%,transparent))] p-px shadow-[0_18px_40px_-18px_rgba(0,0,0,0.45)]">

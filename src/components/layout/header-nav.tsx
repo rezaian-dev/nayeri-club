@@ -42,7 +42,7 @@ export function HeaderNav({ items }: { items: readonly Item[] }) {
               {active && (
                 <motion.span
                   layoutId="nav-active"
-                  className="absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-iris"
+                  className="absolute -bottom-1.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-[linear-gradient(90deg,var(--iris),var(--aqua))]"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}

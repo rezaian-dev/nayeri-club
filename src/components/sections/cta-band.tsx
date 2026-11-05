@@ -34,7 +34,7 @@ export function CtaBand() {
                 className="inline-flex items-center gap-2 rounded-lg border border-border/70 bg-background/40 px-3 py-1.5 text-[11.5px] text-foreground/80 backdrop-blur-md"
               >
                 <span className="size-1.5 animate-pulse rounded-full bg-emerald-400" />
-                وقتِ مشاوره‌ی اختصاصی، بدون هزینه
+                وقتِ مشاوره‌ی اختصاصی — بدون هزینه
               </MotionSpan>
 
               <h2 className="mt-5 text-3xl font-semibold leading-[1.3] tracking-tight sm:text-[2.7rem]">
@@ -82,8 +82,8 @@ export function CtaBand() {
               </p>
               <div className="mt-4 space-y-2 border-t border-border/60 pt-4 text-[11.5px] text-muted-foreground">
                 <p className="flex items-center justify-between">
-                  <span>شنبه، پنجشنبه</span>
-                  <span className="tnum text-foreground/80">۱۱:۰۰، ۲۰:۰۰</span>
+                  <span>شنبه — پنجشنبه</span>
+                  <span className="tnum text-foreground/80">۱۱:۰۰ — ۲۰:۰۰</span>
                 </p>
                 <p className="flex items-center justify-between">
                   <span>جمعه</span>
