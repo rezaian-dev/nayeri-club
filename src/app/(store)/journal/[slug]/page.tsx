@@ -110,7 +110,7 @@ export default async function JournalPostPage({
                 ضربانِ قلبی که فقط در سکوت می‌شنوید.»
               </p>
               <footer className="relative mt-3 text-[11px] text-muted-foreground">
-                — از یادداشت‌های کارگاه
+، از یادداشت‌های کارگاه
               </footer>
             </blockquote>
           </Reveal>

@@ -49,7 +49,7 @@ export default function ContactPage() {
         <Reveal>
           <Badge variant="accent" className="gap-2">
             <Sparkles className="size-3" />
-            گالری تهران — وقتِ اختصاصی
+            گالری تهران، وقتِ اختصاصی
           </Badge>
         </Reveal>
 
@@ -108,12 +108,12 @@ export default function ContactPage() {
                 </p>
                 <ul className="mt-3 space-y-2 text-[11.5px]">
                   <li className="flex items-center justify-between border-b border-border/60 pb-2">
-                    <span className="text-muted-foreground">شنبه — چهارشنبه</span>
-                    <span className="tnum text-foreground/85">۱۱:۰۰ — ۲۰:۰۰</span>
+                    <span className="text-muted-foreground">شنبه، چهارشنبه</span>
+                    <span className="tnum text-foreground/85">۱۱:۰۰، ۲۰:۰۰</span>
                   </li>
                   <li className="flex items-center justify-between border-b border-border/60 pb-2">
                     <span className="text-muted-foreground">پنجشنبه</span>
-                    <span className="tnum text-foreground/85">۱۱:۰۰ — ۱۸:۰۰</span>
+                    <span className="tnum text-foreground/85">۱۱:۰۰، ۱۸:۰۰</span>
                   </li>
                   <li className="flex items-center justify-between">
                     <span className="text-muted-foreground">جمعه</span>

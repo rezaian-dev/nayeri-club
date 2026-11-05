@@ -158,7 +158,7 @@ export const messages: AdminMessage[] = [
     channel: "اینستاگرام",
     subject: "درباره‌ی میراژ ۰۱",
     excerpt: "سلام، بند فولادی میراژ ۰۱ جدا فروخته می‌شود؟ روی مچ ۱۵ سانتی خوب می‌نشیند؟",
-    date: "۱۴۰۵/۰۸/۱۲ — ۱۴:۲۲",
+    date: "۱۴۰۵/۰۸/۱۲، ۱۴:۲۲",
     unread: true,
   },
   {
@@ -168,7 +168,7 @@ export const messages: AdminMessage[] = [
     channel: "واتس‌اپ",
     subject: "پیگیری ارسال",
     excerpt: "سفارش NY-1041 را برای فردا صبح هماهنگ می‌کنید؟ آدرس را در واتس‌اپ فرستادم.",
-    date: "۱۴۰۵/۰۸/۱۲ — ۱۱:۰۵",
+    date: "۱۴۰۵/۰۸/۱۲، ۱۱:۰۵",
     unread: true,
   },
   {
@@ -177,8 +177,8 @@ export const messages: AdminMessage[] = [
     handle: "@maryam.k",
     channel: "تلگرام",
     subject: "درخواست حکاکی",
-    excerpt: "امکان حکاکی تاریخ روی پشت قاب هست؟ می‌خواهم «۱۳۵۲—۱۴۰۵» نوشته شود.",
-    date: "۱۴۰۵/۰۸/۱۱ — ۱۹:۴۰",
+    excerpt: "امکان حکاکی تاریخ روی پشت قاب هست؟ می‌خواهم «۱۳۵۲، ۱۴۰۵» نوشته شود.",
+    date: "۱۴۰۵/۰۸/۱۱، ۱۹:۴۰",
     unread: false,
   },
   {
@@ -188,7 +188,7 @@ export const messages: AdminMessage[] = [
     channel: "روبیکا",
     subject: "استعلام گارانتی",
     excerpt: "کارت گارانتی پنج‌ساله با نام من صادر شده یا باید حضوری مراجعه کنم؟",
-    date: "۱۴۰۵/۰۸/۱۱ — ۱۰:۱۲",
+    date: "۱۴۰۵/۰۸/۱۱، ۱۰:۱۲",
     unread: false,
   },
   {
@@ -198,7 +198,7 @@ export const messages: AdminMessage[] = [
     channel: "فرم سایت",
     subject: "نوبت دیدار حضوری",
     excerpt: "برای شنبه ساعت ۱۷ وقت دیدار در گالری تجریش دارید؟ برای دو نفر.",
-    date: "۱۴۰۵/۰۸/۱۰ — ۲۱:۳۰",
+    date: "۱۴۰۵/۰۸/۱۰، ۲۱:۳۰",
     unread: true,
   },
   {
@@ -208,7 +208,7 @@ export const messages: AdminMessage[] = [
     channel: "اینستاگرام",
     subject: "مقایسه‌ی دو کالیبر",
     excerpt: "تفاوت کالیبر NY-21 و NY-24 در ذخیره‌ی انرژی و دقت روزانه چقدر است؟",
-    date: "۱۴۰۵/۰۸/۱۰ — ۰۹:۱۵",
+    date: "۱۴۰۵/۰۸/۱۰، ۰۹:۱۵",
     unread: false,
   },
   {
@@ -218,7 +218,7 @@ export const messages: AdminMessage[] = [
     channel: "واتس‌اپ",
     subject: "تعویض بند",
     excerpt: "بند چرمی ساعت قدیمی‌ام پوسیده؛ بند اصلی موجود دارید؟",
-    date: "۱۴۰۵/۰۸/۰۹ — ۱۶:۴۸",
+    date: "۱۴۰۵/۰۸/۰۹، ۱۶:۴۸",
     unread: false,
   },
   {
@@ -228,7 +228,7 @@ export const messages: AdminMessage[] = [
     channel: "تلگرام",
     subject: "همکاری با گالری",
     excerpt: "برای نمایشگاه ساعت در اهواز دنبال اسپانسر هستیم؛ شرایط همکاری چیست؟",
-    date: "۱۴۰۵/۰۸/۰۹ — ۱۲:۰۲",
+    date: "۱۴۰۵/۰۸/۰۹، ۱۲:۰۲",
     unread: false,
   },
 ];
@@ -271,11 +271,11 @@ export const journalRows: {
 }));
 
 export const activity = [
-  { id: 1, icon: "order", title: "سفارش NY-1042 پرداخت شد", meta: "سارا مؤتمنی — ۲۱۴ میلیون تومان", time: "۹ دقیقه پیش" },
+  { id: 1, icon: "order", title: "سفارش NY-1042 پرداخت شد", meta: "سارا مؤتمنی، ۲۱۴ میلیون تومان", time: "۹ دقیقه پیش" },
   { id: 2, icon: "message", title: "پیام تازه در اینستاگرام", meta: "@sara.m درباره‌ی میراژ ۰۱", time: "۲۴ دقیقه پیش" },
-  { id: 3, icon: "stock", title: "موجودی «آبسیدین ۰۴» صفر شد", meta: "هشدار انبار — نیاز به تأمین", time: "۱ ساعت پیش" },
+  { id: 3, icon: "stock", title: "موجودی «آبسیدین ۰۴» صفر شد", meta: "هشدار انبار، نیاز به تأمین", time: "۱ ساعت پیش" },
   { id: 4, icon: "product", title: "کالکشن میراث ۱۴۰۵ پیش‌نویس شد", meta: "۳ قطعه آماده‌ی بازبینی", time: "۳ ساعت پیش" },
-  { id: 5, icon: "message", title: "پیام تازه در واتس‌اپ", meta: "کامران راد — پیگیری ارسال", time: "۴ ساعت پیش" },
+  { id: 5, icon: "message", title: "پیام تازه در واتس‌اپ", meta: "کامران راد، پیگیری ارسال", time: "۴ ساعت پیش" },
 ];
 
 export const inventoryAlerts = productRows

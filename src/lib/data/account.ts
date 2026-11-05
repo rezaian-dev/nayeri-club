@@ -62,14 +62,14 @@ export const accountOrders: AccountOrder[] = [
     statusLabel: "در حال تنظیم",
     items: [{ slug: "nayeri-solstice-lune", name: "سالستیس لون", qty: 1, price: 268_000_000 }],
     total: 268_000_000,
-    payment: "انتقال پایا — بانک ملت",
+    payment: "انتقال پایا، بانک ملت",
     tracking: "در کارگاه: تنظیم شش‌حالته توسط مهدی کاشانی",
     steps: [
       { label: "ثبت سفارش", date: "۱۲ مهر", done: true },
       { label: "تأیید پرداخت", date: "۱۲ مهر", done: true },
       { label: "تنظیم و کنترل کیفیت", date: "۲۰ مهر", done: true },
-      { label: "حکاکی و صدور شناسنامه", date: "—", done: false },
-      { label: "تحویل در گالری", date: "—", done: false },
+      { label: "حکاکی و صدور شناسنامه", date: "، ", done: false },
+      { label: "تحویل در گالری", date: "، ", done: false },
     ],
   },
   {
@@ -83,7 +83,7 @@ export const accountOrders: AccountOrder[] = [
     ],
     total: 333_000_000,
     payment: " کارت اعتباری نیر‌ی کلاب",
-    tracking: "تحویل شده در گالری فرشته — با وقت قبلی",
+    tracking: "تحویل شده در گالری فرشته، با وقت قبلی",
     steps: [
       { label: "ثبت سفارش", date: "۳ مرداد", done: true },
       { label: "تأیید پرداخت", date: "۳ مرداد", done: true },
@@ -99,14 +99,14 @@ export const accountOrders: AccountOrder[] = [
     statusLabel: "در سرویس دوره‌ای",
     items: [{ slug: "nayeri-heritage-1974", name: "هریتیج ۱۹۷۴", qty: 1, price: 0 }],
     total: 0,
-    payment: "پوشش گارانتی — بدون هزینه",
+    payment: "پوشش گارانتی، بدون هزینه",
     tracking: "سرویس ۵ ساله‌ی حرکت NY-19H در جریان است",
     steps: [
       { label: "درخواست سرویس", date: "۲۸ فروردین", done: true },
       { label: "دریافت در گالری", date: "۳۰ فروردین", done: true },
       { label: "بازدید حرکت و شست‌وشوی قطعات", date: "۸ اردیبهشت", done: true },
-      { label: "تنظیم مجدد و تست قدرت", date: "—", done: false },
-      { label: "بازگشت به مشتری", date: "—", done: false },
+      { label: "تنظیم مجدد و تست قدرت", date: "، ", done: false },
+      { label: "بازگشت به مشتری", date: "، ", done: false },
     ],
   },
 ];
@@ -135,7 +135,7 @@ export const warrantyCards: WarrantyCard[] = [
     coverage: ["حرکت و کالیبر", "آب‌بندی و تست فشار", "تعویض واشرها", "تنظیم شش‌حالته"],
     history: [
       { date: "۱۶ مرداد ۱۴۰۵", title: "تحویل و فعال‌سازی گارانتی", note: "صدور شناسنامه‌ی دیجیتال و ثبت سریال در آرشیو" },
-      { date: "۲ مهر ۱۴۰۵", title: "بازدید رایگان دقت", note: "کنترل نرخ کارکرد: ۲+ ثانیه در روز — در محدوده‌ی کرونومتر" },
+      { date: "۲ مهر ۱۴۰۵", title: "بازدید رایگان دقت", note: "کنترل نرخ کارکرد: ۲+ ثانیه در روز، در محدوده‌ی کرونومتر" },
     ],
   },
   {
@@ -149,7 +149,7 @@ export const warrantyCards: WarrantyCard[] = [
     coverage: ["Movement", "آب‌بندی و تست فشار", "تعویض واشرها", "پرداخت مجدد قاب"],
     history: [
       { date: "۵ آبان ۱۴۰۴", title: "تحویل و فعال‌سازی گارانتی", note: "هم‌زمان با عضویت در نیر‌ی کلاب" },
-      { date: "۲۸ فروردین ۱۴۰۵", title: "پذیرش سرویس دوره‌ای", note: "سرویس کامل حرکت NY-19H — پوشش گارانتی" },
+      { date: "۲۸ فروردین ۱۴۰۵", title: "پذیرش سرویس دوره‌ای", note: "سرویس کامل حرکت NY-19H، پوشش گارانتی" },
     ],
   },
 ];

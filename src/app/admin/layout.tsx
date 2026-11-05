@@ -9,7 +9,7 @@ import { AdminFrame } from "@/components/admin/frame";
 
 export const metadata: Metadata = {
   title: "پنل مدیریت",
-  description: "پنل داخلی گالری ساعت نیر‌ی — فروش، سفارش‌ها، محصولات و پیام‌ها.",
+  description: "پنل داخلی گالری ساعت نیر‌ی، فروش، سفارش‌ها، محصولات و پیام‌ها.",
   robots: { index: false, follow: false },
 };
 

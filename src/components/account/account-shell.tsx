@@ -130,11 +130,11 @@ export function AccountShell({
                 <h1 className="text-lg font-semibold tracking-tight">{user.name}</h1>
                 <Badge variant="accent" className="gap-1">
                   <Sparkles className="size-2.5" />
-                  نیر‌ی کلاب — نشان {accountUser.tier}
+                  نیر‌ی کلاب، نشان {accountUser.tier}
                 </Badge>
               </div>
               <p className="mt-1.5 text-[11.5px] text-muted-foreground">
-                عضو از {accountUser.memberSince} · {user.city ?? "—"} ·{" "}
+                عضو از {accountUser.memberSince} · {user.city ?? "، "} ·{" "}
                 <span className="tnum">{formatPrice(accountUser.points)}</span> امتیاز
               </p>
             </div>

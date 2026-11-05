@@ -56,7 +56,7 @@ const team = [
     initials: "م.ک",
     name: "مهدی کاشانی",
     role: "ساعت‌ساز ارشد",
-    note: "۳۸ ساعت تنظیم در شش موقعیت، برای هر کالیبر — بدون استثنا.",
+    note: "۳۸ ساعت تنظیم در شش موقعیت، برای هر کالیبر، بدون استثنا.",
   },
 ];
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
             <Reveal>
               <Badge variant="accent" className="gap-2">
                 <Sparkles className="size-3" />
-                از ۱۳۵۲ — تهران
+                از ۱۳۵۲، تهران
               </Badge>
             </Reveal>
             <h1 className="mt-5 max-w-3xl text-[2.3rem] font-semibold leading-[1.26] tracking-tight sm:text-5xl lg:text-[3.4rem]">
@@ -129,7 +129,7 @@ export default function AboutPage() {
                 «ساعتِ خوب، ساعتِ گران نیست؛ ساعتی است که بیست سال بعد هم بتوان
                 تعمیرش کرد.»
                 <footer className="mt-3 text-[11px] text-muted-foreground">
-                  — حسن نیر‌ی، بنیان‌گذار
+، حسن نیر‌ی، بنیان‌گذار
                 </footer>
               </blockquote>
             </div>

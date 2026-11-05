@@ -46,7 +46,7 @@ export function FeaturedCollections() {
           <div className="relative">
             <p className="text-[13.5px] font-medium">پنج قطعه‌ی دیگر در انتظار شماست</p>
             <p className="mt-1 text-[11.5px] text-muted-foreground">
-              از هریتیج ۱۹۷۴ تا آبسیدین کرونو — همه در یک گالری
+              از هریتیج ۱۹۷۴ تا آبسیدین کرونو، همه در یک گالری
             </p>
           </div>
           <span className="relative grid size-10 shrink-0 place-items-center rounded-full border border-border bg-background/50 transition-all duration-300 group-hover:bg-[linear-gradient(100deg,var(--iris),var(--aqua))] group-hover:text-white">

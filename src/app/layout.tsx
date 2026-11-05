@@ -24,7 +24,7 @@ const latinSerif = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL("https://nayeri.watch"),
   title: {
-    default: "گالری ساعت نیر‌ی | NAYERI — زمان، ساخته‌ی دست",
+    default: "گالری ساعت نیر‌ی | NAYERI، زمان، ساخته‌ی دست",
     template: "%s | گالری ساعت نیر‌ی",
   },
   description:
@@ -43,13 +43,13 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     title: "گالری ساعت نیر‌ی | NAYERI",
     description:
-      "پنجاه سال وسواس روی مچ شما — ساعت‌های مکانیکی نیر‌ی، ساخته‌شده در تهران.",
+      "پنجاه سال وسواس روی مچ شما، ساعت‌های مکانیکی نیر‌ی، ساخته‌شده در تهران.",
     siteName: "NAYERI",
   },
   twitter: {
     card: "summary_large_image",
     title: "گالری ساعت نیر‌ی | NAYERI",
-    description: "ساعت‌های مکانیکی نیر‌ی — زمان، ساخته‌ی دست.",
+    description: "ساعت‌های مکانیکی نیر‌ی، زمان، ساخته‌ی دست.",
   },
   applicationName: "NAYERI",
   category: "shopping",

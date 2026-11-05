@@ -13,7 +13,7 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
       <HeaderBar>
-        <Link href="/" aria-label="گالری ساعت نیر‌ی — خانه" className="shrink-0">
+        <Link href="/" aria-label="گالری ساعت نیر‌ی، خانه" className="shrink-0">
           <Logo />
         </Link>
 

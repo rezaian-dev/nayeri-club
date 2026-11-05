@@ -49,7 +49,7 @@ export function Hero() {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-aqua/70" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-aqua" />
               </span>
-              کالکشن ۱۴۰۵ — هشت قطعه‌ی برگزیده
+              کالکشن ۱۴۰۵، هشت قطعه‌ی برگزیده
             </Badge>
           </MotionDiv>
 

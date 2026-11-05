@@ -27,7 +27,7 @@ export default function JournalPage() {
         <Reveal>
           <Badge variant="accent" className="gap-2">
             <BookOpen className="size-3" />
-            ژورنال — یادداشت‌های کارگاه
+            ژورنال، یادداشت‌های کارگاه
           </Badge>
         </Reveal>
         <h1 className="mt-5 max-w-2xl text-[2.3rem] font-semibold leading-[1.28] tracking-tight sm:text-5xl">

@@ -293,7 +293,7 @@ export function Watch({
       viewBox={showBracelet ? "0 0 320 480" : "18 98 452 452"}
       className={cn("h-auto w-full select-none overflow-visible", className)}
       role="img"
-      aria-label="ساعت مچی مکانیکی نیر‌ی — نمایش زنده‌ی زمان"
+      aria-label="ساعت مچی مکانیکی نیر‌ی، نمایش زنده‌ی زمان"
     >
       <defs>
         {/* ---------- case metals ---------- */}

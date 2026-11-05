@@ -26,7 +26,7 @@ export default function CollectionsPage() {
         <Reveal>
           <Badge variant="accent" className="gap-2">
             <Sparkles className="size-3" />
-            مجموعه‌ی ۱۴۰۵ — {toFa(products.length)} قطعه
+            مجموعه‌ی ۱۴۰۵، {toFa(products.length)} قطعه
           </Badge>
         </Reveal>
 
