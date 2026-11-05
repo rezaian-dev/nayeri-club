@@ -169,20 +169,20 @@
   --animate-pulse-ring: pulse-ring 3.6s ease-out infinite;
   --animate-tick: tick 1s steps(1) infinite;
   --animate-twinkle: twinkle 2.8s ease-in-out infinite;
-  --animate-ken-burns: ken-burns 12s ease-out both;
-  --animate-progress: progress 7s linear both;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-drift-slow: drift 30s ease-in-out infinite alternate-reverse;
+  --animate-orbit: orbit 60s linear infinite;
   --animate-accordion-down: accordion-down 0.28s cubic-bezier(0.32, 0.72, 0, 1);
   --animate-accordion-up: accordion-up 0.24s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-@keyframes ken-burns {
-  from { transform: scale(1.09); }
-  to { transform: scale(1); }
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(3%, -4%, 0) scale(1.08); }
 }
 
-@keyframes progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+@keyframes orbit {
+  to { transform: rotate(360deg); }
 }
 
 @keyframes marquee {

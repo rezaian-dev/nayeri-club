@@ -1,56 +1,50 @@
 import Link from "next/link";
 import { ArrowUpLeft, CalendarClock } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
-import { SplitWords } from "@/components/motion/primitives";
-import { HeroSlider, type HeroSlide } from "@/components/sections/hero-slider";
 import { div as MotionDiv, p as MotionP, ul as MotionUl } from "motion/react-client";
 
-const slides: readonly HeroSlide[] = [
-  { src: "/images/wrist.jpg", alt: "ساعت نیری روی مچ، با صفحه‌ی آبی و عقربه‌های پلاتینی", position: "60% 40%" },
-  { src: "/images/editorial/movement-skeleton.jpg", alt: "نمای نزدیک از حرکت اسکلتون نیری", position: "center" },
-  { src: "/images/editorial/dial-macro.jpg", alt: "نمای نزدیک از صفحه‌ی آبی ساعت نیری", position: "center" },
-  { src: "/images/editorial/atelier-hands.jpg", alt: "دست ساعت‌ساز زیر ذره‌بین در کارگاه نیری", position: "center" },
-];
+import { HeroBackdrop } from "@/components/decor/hero-backdrop";
+import { SplitWords } from "@/components/motion/primitives";
+import { Button } from "@/components/ui/button";
+import { HeroWatch } from "@/components/watch/hero-watch";
 
 const specs = ["۵ سال گارانتی بین‌المللی", "ارسال بیمه‌شده به ۲۷ کشور", "اولین سرویس رایگان"];
 
 /**
- * Home hero: a full-bleed photograph with a dark scrim, always rendered in the dark palette
- * so the white type stays legible in both themes.
+ * Home hero: a live, platinum-cased timepiece beside the headline on an Iris light field.
+ * Always rendered in the dark palette so the copy and the watch stay legible in both themes.
  */
 export function Hero() {
   return (
-    <section className="dark relative isolate flex min-h-[92svh] items-end overflow-hidden bg-background text-foreground">
-      <HeroSlider slides={slides} />
-      {/* light scrim: enough contrast for the copy, without greying the photographs */}
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgb(6_7_12/0.8)_0%,rgb(6_7_12/0.3)_55%,rgb(6_7_12/0.05)_100%)]"
-      />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-t from-background to-transparent" />
+    <section className="dark relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background text-foreground">
+      <HeroBackdrop />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
 
-      <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-40 sm:px-8 lg:pb-24">
-        <MotionP
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.1 }}
-          className="text-[13px] tracking-wide text-white/70"
-        >
-          کالکشن ۱۴۰۵ · هشت قطعه‌ی برگزیده
-        </MotionP>
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-16 lg:pb-24">
+        {/* watch: first on small screens, the left column on desktop */}
+        <div className="order-first w-[min(72vw,340px)] justify-self-center lg:order-last lg:w-full">
+          <HeroWatch />
+        </div>
 
-        <h1 className="mt-6 max-w-3xl text-[clamp(2.6rem,7.4vw,6.6rem)] font-semibold leading-[1.1] tracking-tight text-white">
-          <SplitWords text="زمان را با دست" delay={0.15} className="block" />
-          <SplitWords text="می‌سازیم، نه با ماشین." delay={0.3} className="block text-white/70" />
-        </h1>
+        <div>
+          <MotionP
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            className="text-[13px] tracking-wide text-white/70"
+          >
+            کالکشن ۱۴۰۵ · هشت قطعه‌ی برگزیده
+          </MotionP>
 
-        <div className="mt-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-16">
+          <h1 className="mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[1.1] tracking-tight text-white">
+            <SplitWords text="زمان را با دست" delay={0.15} className="block" />
+            <SplitWords text="می‌سازیم، نه با ماشین." delay={0.3} className="block text-white/70" />
+          </h1>
+
           <MotionP
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="max-w-md text-[15px] leading-8 text-white/80"
+            className="mt-8 max-w-md text-[15px] leading-8 text-white/80"
           >
             از ۱۳۵۲ در تهران، هر ساعتِ نیری از ۱۱۸ قطعه ساخته می‌شود؛ قاب‌ها دست‌پرداخت، حرکت‌ها در شش موقعیت تنظیم
             و صفحه‌ها با لاکِ هفت‌لایه. این یک گالری است، نه یک فروشگاه.
@@ -60,7 +54,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
-            className="flex flex-wrap items-center gap-3"
+            className="mt-10 flex flex-wrap items-center gap-3"
           >
             <Button asChild size="lg" variant="solid" className="group">
               <Link href="/collections">
@@ -75,18 +69,18 @@ export function Hero() {
               </Link>
             </Button>
           </MotionDiv>
-        </div>
 
-        <MotionUl
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.8 }}
-          className="glass mt-12 flex flex-wrap gap-x-8 gap-y-3 rounded-2xl px-6 py-4 text-[12.5px] text-white/85"
-        >
-          {specs.map((spec) => (
-            <li key={spec}>{spec}</li>
-          ))}
-        </MotionUl>
+          <MotionUl
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 1, delay: 0.8 }}
+            className="glass mt-12 flex flex-wrap gap-x-8 gap-y-3 rounded-2xl px-6 py-4 text-[12.5px] text-white/85"
+          >
+            {specs.map((spec) => (
+              <li key={spec}>{spec}</li>
+            ))}
+          </MotionUl>
+        </div>
       </div>
     </section>
   );
