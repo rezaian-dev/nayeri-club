@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CalendarDays, ChevronLeft, Clock3, PenLine } from "lucide-react";
@@ -70,6 +71,19 @@ export default async function JournalPostPage({
             </span>
           </div>
         </header>
+
+        {/* 🖼️ cover photo: a single large image keeps the article calm and readable */}
+        <figure className="mt-8 overflow-hidden rounded-[26px] border border-border">
+          <Image
+            src={post.cover}
+            alt=""
+            width={1536}
+            height={1024}
+            priority
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="aspect-[16/9] w-full object-cover"
+          />
+        </figure>
 
         <Separator className="my-8" />
 

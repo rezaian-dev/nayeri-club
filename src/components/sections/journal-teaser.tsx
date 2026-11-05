@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft, CalendarDays, Clock3 } from "lucide-react";
 
@@ -33,6 +34,16 @@ export function JournalTeaser() {
               className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-foreground/20 hover:shadow-[0_40px_80px_-50px_rgba(0,0,0,0.8)]"
             >
               <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--iris)_16%,transparent),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <div className="-mx-6 -mt-6 mb-5 overflow-hidden border-b border-border/70">
+                <Image
+                  src={post.cover}
+                  alt=""
+                  width={1536}
+                  height={1024}
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="aspect-[3/2] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                />
+              </div>
               <div className="flex items-center justify-between">
                 <Badge variant="glass">{post.category}</Badge>
                 <span className="font-latin text-[11px] tracking-[0.25em] text-muted-foreground">

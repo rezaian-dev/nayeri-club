@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Breadcrumb } from "@/components/layout/breadcrumb";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft, BookOpen, CalendarDays, Clock3 } from "lucide-react";
 
@@ -47,13 +48,15 @@ export default function JournalPage() {
             href={`/journal/${featured.slug}`}
             className="group relative grid overflow-hidden rounded-[32px] border border-border bg-card/40 backdrop-blur-sm transition-colors hover:border-foreground/20 lg:grid-cols-2"
           >
-            <div className="relative flex min-h-[240px] items-center justify-center overflow-hidden border-b border-border/70 p-8 lg:border-b-0 lg:border-l">
-              <div className="absolute inset-0 bg-[radial-gradient(70%_70%_at_50%_30%,color-mix(in_oklab,var(--iris)_28%,transparent),transparent)]" />
-              <div className="absolute inset-0 dot-grid opacity-40" />
-              <span className="relative font-latin text-[5rem] font-light leading-none tracking-[0.2em] text-metal sm:text-[7rem]">
-                NY
-              </span>
-              <span className="absolute bottom-5 right-5 font-latin text-[11px] tracking-[0.3em] text-muted-foreground">
+            <div className="relative min-h-[260px] overflow-hidden border-b border-border/70 lg:border-b-0 lg:border-l">
+              <Image
+                src={featured.cover}
+                alt=""
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]"
+              />
+              <span className="absolute bottom-5 right-5 rounded-lg bg-black/45 px-2.5 py-1 font-latin text-[11px] tracking-[0.3em] text-white backdrop-blur-md">
                 JOURNAL 01
               </span>
             </div>
@@ -94,6 +97,16 @@ export default function JournalPage() {
                 className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-border bg-card/40 p-7 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-foreground/20"
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--aqua)_16%,transparent),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="-mx-7 -mt-7 mb-6 overflow-hidden border-b border-border/70">
+                  <Image
+                    src={post.cover}
+                    alt=""
+                    width={1536}
+                    height={1024}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="aspect-[3/2] w-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
                 <div className="flex items-center justify-between">
                   <Badge variant="glass">{post.category}</Badge>
                   <span className="font-latin text-[11px] tracking-[0.3em] text-muted-foreground">
