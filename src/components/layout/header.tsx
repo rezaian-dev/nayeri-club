@@ -17,7 +17,8 @@ export function Header() {
           <Logo />
         </Link>
 
-        <HeaderNav items={navItems.map(({ href, label }) => ({ href, label }))} />
+        {/* 🧭 the logo already leads home, so the header menu starts at the first section */}
+        <HeaderNav items={navItems.filter((item) => item.href !== "/").map(({ href, label }) => ({ href, label }))} />
 
         <div className="flex items-center gap-2">
           <a
