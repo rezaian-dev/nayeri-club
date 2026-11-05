@@ -138,7 +138,7 @@ export function Footer() {
         <Separator className="my-9 opacity-70" />
 
         <div className="flex flex-col items-center justify-between gap-4 text-[11.5px] text-muted-foreground sm:flex-row">
-          <p>© ۱۴۰۵ گالری ساعت نیر‌ی — تمام حقوق محفوظ است.</p>
+          <p>© ۱۴۰۵ گالری ساعت نیر‌ی، تمام حقوق محفوظ است.</p>
           <div className="flex items-center gap-4">
             <span className="font-latin tracking-[0.32em] text-foreground/85">NAYERI</span>
             <Button asChild variant="ghost" size="icon-sm" className="rounded-xl border border-border">

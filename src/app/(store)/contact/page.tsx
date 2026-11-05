@@ -49,7 +49,7 @@ export default function ContactPage() {
         <Reveal>
           <Badge variant="accent" className="gap-2">
             <Sparkles className="size-3" />
-            گالری تهران — وقتِ اختصاصی
+            گالری تهران، وقتِ اختصاصی
           </Badge>
         </Reveal>
 
@@ -82,7 +82,7 @@ export default function ContactPage() {
                 href={channel.href}
                 target={channel.href.startsWith("http") ? "_blank" : undefined}
                 rel="noreferrer"
-                className="group flex items-start gap-3.5 rounded-[26px] border border-border bg-card/40 p-5 backdrop-blur-sm transition-all duration-400 hover:-translate-y-0.5 hover:border-foreground/20"
+                className="group flex items-start gap-3.5 rounded-[26px] border border-border bg-card/40 p-5 backdrop-blur-sm transition-all duration-400 hover:border-foreground/20"
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-2xl border border-border bg-background/50 text-iris transition-transform duration-400 group-hover:scale-110">
                   <channel.Icon className="size-4" />
@@ -108,12 +108,12 @@ export default function ContactPage() {
                 </p>
                 <ul className="mt-3 space-y-2 text-[11.5px]">
                   <li className="flex items-center justify-between border-b border-border/60 pb-2">
-                    <span className="text-muted-foreground">شنبه — چهارشنبه</span>
-                    <span className="tnum text-foreground/85">۱۱:۰۰ — ۲۰:۰۰</span>
+                    <span className="text-muted-foreground">شنبه، چهارشنبه</span>
+                    <span className="tnum text-foreground/85">۱۱:۰۰، ۲۰:۰۰</span>
                   </li>
                   <li className="flex items-center justify-between border-b border-border/60 pb-2">
                     <span className="text-muted-foreground">پنجشنبه</span>
-                    <span className="tnum text-foreground/85">۱۱:۰۰ — ۱۸:۰۰</span>
+                    <span className="tnum text-foreground/85">۱۱:۰۰، ۱۸:۰۰</span>
                   </li>
                   <li className="flex items-center justify-between">
                     <span className="text-muted-foreground">جمعه</span>

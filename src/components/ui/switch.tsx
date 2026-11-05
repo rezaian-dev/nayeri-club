@@ -16,7 +16,7 @@ function Switch({
       data-slot="switch"
       className={cn(
         "peer relative inline-flex h-[26px] w-[46px] shrink-0 cursor-pointer items-center rounded-xl border border-transparent outline-hidden transition-colors duration-300",
-        "data-[state=checked]:bg-[linear-gradient(120deg,var(--iris),var(--aqua))] data-[state=checked]:shadow-[0_0_18px_-6px_var(--iris)]",
+        "data-[state=checked]:bg-iris data-[state=checked]:shadow-[0_0_18px_-6px_var(--iris)]",
         "data-[state=unchecked]:bg-foreground/15 data-[state=unchecked]:shadow-[inset_0_1px_2px_rgba(0,0,0,0.18)]",
         "focus-visible:ring-[3px] focus-visible:ring-iris/30 active:scale-[0.97]",
         "disabled:cursor-not-allowed disabled:opacity-50",

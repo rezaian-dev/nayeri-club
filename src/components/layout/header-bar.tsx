@@ -42,7 +42,7 @@ export function HeaderBar({ children }: { children: React.ReactNode }) {
                 <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400/70" />
                 <span className="relative inline-flex size-1.5 rounded-full bg-emerald-400" />
               </span>
-              گالری تهران باز است — ۱۱ تا ۲۰
+              گالری تهران باز است، ۱۱ تا ۲۰
             </span>
           </motion.div>
         )}

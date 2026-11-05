@@ -12,11 +12,10 @@ export function JournalTeaser() {
   return (
     <section className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
       <SectionHeading
-        eyebrow="ژورنال نیر‌ی"
         title={
           <>
             <SplitWords text="یادداشت‌هایی از" />{" "}
-            <SplitWords text="پشتِ میزِ کار" wordClassName="text-metal" />
+            <SplitWords text="پشتِ میزِ کار" />
           </>
         }
         action={
@@ -27,11 +26,11 @@ export function JournalTeaser() {
       />
 
       <Stagger className="mt-10 grid gap-5 md:grid-cols-3">
-        {journal.map((post, i) => (
+        {journal.map((post) => (
           <StaggerItem key={post.slug}>
             <Link
               href={`/journal/${post.slug}`}
-              className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-foreground/20 hover:shadow-[0_40px_80px_-50px_rgba(0,0,0,0.8)]"
+              className="group relative flex h-full flex-col overflow-hidden rounded-[26px] border border-border bg-card/40 p-6 backdrop-blur-sm transition-all duration-500 hover:border-foreground/20 hover:shadow-[0_40px_80px_-50px_rgba(0,0,0,0.8)]"
             >
               <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--iris)_16%,transparent),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
               <div className="-mx-6 -mt-6 mb-5 overflow-hidden border-b border-border/70">
@@ -46,9 +45,6 @@ export function JournalTeaser() {
               </div>
               <div className="flex items-center justify-between">
                 <Badge variant="glass">{post.category}</Badge>
-                <span className="font-latin text-[11px] tracking-[0.25em] text-muted-foreground">
-                  0{i + 1}
-                </span>
               </div>
 
               <h3 className="mt-5 text-[16px] font-semibold leading-7 tracking-tight">

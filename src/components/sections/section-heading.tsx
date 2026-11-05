@@ -3,12 +3,8 @@ import { cn } from "@/lib/utils";
 import { Reveal } from "@/components/motion/primitives";
 import { MotifArt, type Motif } from "@/components/decor/motifs";
 
-/**
- * Shared section header: an eyebrow, a display title and an optional
- * description / action.
- */
+/** Shared section header: a display title with an optional description and action. */
 export function SectionHeading({
-  eyebrow,
   title,
   description,
   action,
@@ -16,7 +12,6 @@ export function SectionHeading({
   className,
   titleClassName,
 }: {
-  eyebrow: string;
   title: React.ReactNode;
   description?: React.ReactNode;
   action?: React.ReactNode;
@@ -35,15 +30,6 @@ export function SectionHeading({
       )}
     >
       <div className={cn("max-w-2xl", centered && "flex flex-col items-center")}>
-        <Reveal>
-          <span className="inline-flex items-center gap-2.5">
-            <span className="h-px w-5 bg-linear-to-l from-iris/70 to-transparent" />
-            <span className="text-[11.5px] tracking-[0.24em] text-muted-foreground">
-              {eyebrow}
-            </span>
-          </span>
-        </Reveal>
-
         <h2
           className={cn(
             "mt-4 text-[1.75rem] font-semibold leading-[1.4] tracking-tight sm:text-[2.35rem]",
@@ -155,7 +141,7 @@ export function SectionBand({
         aria-hidden
         className="absolute left-1/2 top-0 grid size-[15px] -translate-x-1/2 -translate-y-1/2 rotate-45 place-items-center rounded-[3px] border border-border bg-card"
       >
-        <span className="size-1 rounded-full bg-[linear-gradient(120deg,var(--iris),var(--aqua))]" />
+        <span className="size-1 rounded-full bg-iris" />
       </span>
       {children}
     </section>

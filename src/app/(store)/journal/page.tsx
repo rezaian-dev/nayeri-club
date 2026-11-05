@@ -27,7 +27,7 @@ export default function JournalPage() {
         <Reveal>
           <Badge variant="accent" className="gap-2">
             <BookOpen className="size-3" />
-            ژورنال — یادداشت‌های کارگاه
+            ژورنال، یادداشت‌های کارگاه
           </Badge>
         </Reveal>
         <h1 className="mt-5 max-w-2xl text-[2.3rem] font-semibold leading-[1.28] tracking-tight sm:text-5xl">
@@ -90,11 +90,11 @@ export default function JournalPage() {
 
         {/* other posts */}
         <Stagger className="mt-6 grid gap-5 pb-8 md:grid-cols-2">
-          {rest.map((post, i) => (
+          {rest.map((post) => (
             <StaggerItem key={post.slug}>
               <Link
                 href={`/journal/${post.slug}`}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-border bg-card/40 p-7 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-foreground/20"
+                className="group relative flex h-full flex-col overflow-hidden rounded-[28px] border border-border bg-card/40 p-7 backdrop-blur-sm transition-all duration-500 hover:border-foreground/20"
               >
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-[radial-gradient(60%_100%_at_50%_0%,color-mix(in_oklab,var(--aqua)_16%,transparent),transparent)] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="-mx-7 -mt-7 mb-6 overflow-hidden border-b border-border/70">
@@ -109,9 +109,6 @@ export default function JournalPage() {
                 </div>
                 <div className="flex items-center justify-between">
                   <Badge variant="glass">{post.category}</Badge>
-                  <span className="font-latin text-[11px] tracking-[0.3em] text-muted-foreground">
-                    0{i + 2}
-                  </span>
                 </div>
                 <h2 className="mt-5 text-[17px] font-semibold leading-8 tracking-tight">
                   {post.title}

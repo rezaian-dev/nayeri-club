@@ -43,7 +43,6 @@ export function Testimonials() {
       className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24"
     >
       <SectionHeading
-        eyebrow="از زبانِ مالکان"
         title={
           <>
             <SplitWords text="ساعت را ما می‌سازیم،" />
@@ -90,14 +89,13 @@ export function Testimonials() {
                 transition={{ duration: 0.6, delay: i * 0.06 }}
                 className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-border bg-card/50 p-6 backdrop-blur-md transition-colors hover:border-foreground/20"
               >
-                <div className="pointer-events-none absolute -left-8 -top-8 size-32 rounded-full bg-iris/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 sm:opacity-60" />
                 <Quote className="size-7 text-iris/40" />
                 <blockquote className="mt-4 text-[13.5px] leading-8 text-foreground/85">
                   {t.quote}
                 </blockquote>
                 <figcaption className="mt-6 flex items-center justify-between border-t border-border/70 pt-4">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-full border border-border bg-[linear-gradient(150deg,color-mix(in_oklab,var(--iris)_28%,transparent),color-mix(in_oklab,var(--aqua)_18%,transparent))] text-[11px] font-semibold">
+                    <span className="grid size-10 place-items-center rounded-full border border-border bg-secondary text-[11px] font-semibold">
                       {t.initials}
                     </span>
                     <div className="leading-tight">
@@ -136,7 +134,7 @@ export function Testimonials() {
               className={cn(
                 "block h-1.5 transition-all duration-400",
                 selected === i
-                  ? "w-7 rounded-xs bg-[linear-gradient(90deg,var(--iris),var(--aqua))]"
+                  ? "w-7 rounded-xs bg-iris"
                   : "size-1.5 rounded-full bg-border hover:bg-muted-foreground/50",
               )}
             />

@@ -45,7 +45,7 @@ export function QuickView({ product }: { product: Product }) {
           <DialogContent className="max-w-3xl overflow-hidden rounded-[28px] border-border bg-card/95 p-0 backdrop-blur-xl">
             <DialogTitle className="sr-only">{product.name}</DialogTitle>
             <DialogDescription className="sr-only">
-              {product.tagline} — مشاهده‌ی سریع مشخصات
+              {product.tagline}، مشاهده‌ی سریع مشخصات
             </DialogDescription>
             <div className="grid sm:grid-cols-[0.9fr_1.1fr]">
               <div className="relative h-64 sm:h-full">
