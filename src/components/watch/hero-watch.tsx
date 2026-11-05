@@ -113,7 +113,7 @@ export function HeroWatch({ className }: { className?: string }) {
       initial={{ opacity: 0, scale: 0.94 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1.2, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className={cn("relative mx-auto aspect-[400/480] w-full max-w-[400px]", className)}
+      className={cn("relative mx-auto aspect-[400/480] w-full max-w-[420px]", className)}
     >
       <svg
         viewBox="0 -40 400 480"

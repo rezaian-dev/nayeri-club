@@ -19,9 +19,9 @@ export function Hero() {
       <HeroBackdrop />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
 
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1fr_minmax(0,440px)] lg:gap-16 lg:pb-24">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 px-5 pb-20 pt-32 sm:px-8 lg:grid-cols-[1fr_minmax(0,500px)] lg:gap-12 lg:pb-24">
         {/* watch: first on small screens, the left column on desktop */}
-        <div className="order-first w-[min(72vw,340px)] justify-self-center lg:order-last lg:w-full">
+        <div className="order-first w-[min(74vw,360px)] justify-self-center md:w-[min(56vw,420px)] lg:order-last lg:w-full lg:max-w-[480px]">
           <HeroWatch />
         </div>
 
