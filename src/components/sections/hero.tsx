@@ -180,20 +180,23 @@ export function Hero() {
             </Button>
           </MotionDiv>
 
+          {/* 🛡️ trust strip: a readable glass bar with dividers, stacked on phones */}
           <MotionUl
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5 text-[11.5px] font-medium text-foreground/80 lg:mt-7"
+            className="glass mt-8 grid max-w-xl grid-cols-1 divide-y divide-border/70 overflow-hidden rounded-xl border border-border/80 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-7"
           >
             {[
               { Icon: ShieldCheck, label: "۵ سال گارانتی بین‌المللی" },
               { Icon: Truck, label: "ارسال بیمه‌شده به ۲۷ کشور" },
               { Icon: CircleCheck, label: "اولین سرویس رایگان" },
             ].map(({ Icon, label }) => (
-              <li key={label} className="inline-flex items-center gap-1.5">
-                <Icon className="size-3.5 text-iris/90" />
-                {label}
+              <li key={label} className="flex items-center gap-3 px-4 py-3.5">
+                <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-iris/12 text-iris">
+                  <Icon className="size-4" aria-hidden />
+                </span>
+                <span className="text-[12.5px] font-medium leading-5 text-foreground">{label}</span>
               </li>
             ))}
           </MotionUl>
