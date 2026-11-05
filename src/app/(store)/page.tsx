@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
+import { EditorialFeature } from "@/components/sections/editorial-feature";
 import { FeaturedCollections } from "@/components/sections/featured-collections";
 import { Anatomy } from "@/components/sections/anatomy";
 import { Atelier } from "@/components/sections/atelier";
@@ -43,6 +44,7 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
+      <EditorialFeature />
       <SectionBand>
         <FeaturedCollections />
       </SectionBand>
