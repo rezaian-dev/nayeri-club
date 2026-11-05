@@ -1,10 +1,17 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpLeft, CalendarClock } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { SplitWords } from "@/components/motion/primitives";
+import { HeroSlider, type HeroSlide } from "@/components/sections/hero-slider";
 import { div as MotionDiv, p as MotionP, ul as MotionUl } from "motion/react-client";
+
+const slides: readonly HeroSlide[] = [
+  { src: "/images/wrist.jpg", alt: "ساعت نیری روی مچ، با صفحه‌ی آبی و عقربه‌های پلاتینی", position: "60% 40%" },
+  { src: "/images/editorial/movement-skeleton.jpg", alt: "نمای نزدیک از حرکت اسکلتون نیری", position: "center" },
+  { src: "/images/editorial/dial-macro.jpg", alt: "نمای نزدیک از صفحه‌ی آبی ساعت نیری", position: "center" },
+  { src: "/images/editorial/atelier-hands.jpg", alt: "دست ساعت‌ساز زیر ذره‌بین در کارگاه نیری", position: "center" },
+];
 
 const specs = ["۵ سال گارانتی بین‌المللی", "ارسال بیمه‌شده به ۲۷ کشور", "اولین سرویس رایگان"];
 
@@ -15,20 +22,13 @@ const specs = ["۵ سال گارانتی بین‌المللی", "ارسال ب�
 export function Hero() {
   return (
     <section className="dark relative isolate flex min-h-[92svh] items-end overflow-hidden bg-background text-foreground">
-      <Image
-        src="/images/wrist.jpg"
-        alt="ساعت نیری روی مچ، با صفحه‌ی آبی و عقربه‌های پلاتینی"
-        fill
-        priority
-        sizes="100vw"
-        className="-z-10 object-cover object-[60%_40%]"
-      />
-      {/* scrim: darker where the copy sits, so the photograph stays visible on the left */}
+      <HeroSlider slides={slides} />
+      {/* light scrim: enough contrast for the copy, without greying the photographs */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgb(8_9_14/0.94)_0%,rgb(8_9_14/0.7)_42%,rgb(8_9_14/0.2)_100%)] lg:bg-[linear-gradient(to_left,rgb(8_9_14/0.92)_0%,rgb(8_9_14/0.55)_38%,rgb(8_9_14/0)_70%)]"
+        className="absolute inset-0 -z-10 bg-[linear-gradient(to_left,rgb(6_7_12/0.8)_0%,rgb(6_7_12/0.3)_55%,rgb(6_7_12/0.05)_100%)]"
       />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-linear-to-t from-background to-transparent" />
 
       <div className="mx-auto w-full max-w-7xl px-5 pb-16 pt-40 sm:px-8 lg:pb-24">
         <MotionP
@@ -68,7 +68,7 @@ export function Hero() {
                 <ArrowUpLeft className="transition-transform duration-300 group-hover:-translate-x-1 group-hover:-translate-y-1" />
               </Link>
             </Button>
-            <Button asChild size="lg" variant="outline" className="border-white/25 text-white hover:bg-white/10">
+            <Button asChild size="lg" variant="glass">
               <Link href="/contact">
                 <CalendarClock className="size-4" />
                 رزرو بازدید گالری
@@ -81,7 +81,7 @@ export function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="mt-12 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-[12.5px] text-white/65"
+          className="glass mt-12 flex flex-wrap gap-x-8 gap-y-3 rounded-2xl px-6 py-4 text-[12.5px] text-white/85"
         >
           {specs.map((spec) => (
             <li key={spec}>{spec}</li>
