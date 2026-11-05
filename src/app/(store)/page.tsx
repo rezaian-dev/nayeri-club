@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 
 import { Hero } from "@/components/sections/hero";
-import { MarqueeBand } from "@/components/sections/marquee-band";
 import { FeaturedCollections } from "@/components/sections/featured-collections";
-import { StatsBand } from "@/components/sections/stats-band";
 import { Anatomy } from "@/components/sections/anatomy";
 import { Atelier } from "@/components/sections/atelier";
 import { Testimonials } from "@/components/sections/testimonials";
@@ -45,22 +43,20 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Hero />
-      <MarqueeBand />
-      <SectionBand tone="iris" motif="gear" side="start">
+      <SectionBand>
         <FeaturedCollections />
       </SectionBand>
-      <StatsBand />
-      <SectionBand tone="plain" motif="hairspring" side="end">
+      <SectionBand>
         <Anatomy />
       </SectionBand>
       <Atelier />
-      <SectionBand tone="orchid" motif="minute" side="start">
+      <SectionBand>
         <Testimonials />
       </SectionBand>
-      <SectionBand tone="iris" motif="pendulum" side="end">
+      <SectionBand>
         <JournalTeaser />
       </SectionBand>
-      <SectionBand tone="aqua" motif="jewel" side="end">
+      <SectionBand>
         <FaqSection />
       </SectionBand>
       <CtaBand />

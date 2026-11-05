@@ -49,7 +49,6 @@ export function Panel({
         className,
       )}
     >
-      <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" />
       <div className="relative">{children}</div>
     </section>
   );

@@ -11,7 +11,6 @@ import {
   WhatsAppIcon,
 } from "@/components/layout/brand-icons";
 import { Separator } from "@/components/ui/separator";
-import { MotifArt } from "@/components/decor/motifs";
 import { Button } from "@/components/ui/button";
 
 const columns: { title: string; links: { label: string; href: Route }[] }[] = [
@@ -59,7 +58,6 @@ export function Footer() {
     >
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-iris/70 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.2]">
-        <MotifArt motif="guilloche" side="end" size="min(92vw, 52rem)" />
       </div>
       <div className="mx-auto max-w-6xl px-5 pb-28 pt-16 sm:px-8 lg:pb-10">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr_1.1fr]">

@@ -3,7 +3,6 @@ import { Cormorant_Garamond, Vazirmatn } from "next/font/google";
 import "./globals.css";
 
 import { MotionProvider } from "@/components/providers/motion-provider";
-import { GlassLight } from "@/components/decor/glass-light";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -78,7 +77,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${vazirmatn.variable} ${latinSerif.variable}`}
     >
-      <body className="relative min-h-dvh antialiased">
+      <body className="relative min-h-dvh bg-background text-foreground antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
@@ -90,7 +89,6 @@ export default function RootLayout({
               {children}
               <Toaster />
             </TooltipProvider>
-            <GlassLight />
           </MotionProvider>
         </ThemeProvider>
       </body>

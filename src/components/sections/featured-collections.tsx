@@ -13,11 +13,10 @@ export function FeaturedCollections() {
   return (
     <section id="featured" className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:py-28">
       <SectionHeading
-        eyebrow="مجموعه‌ی برگزیده"
         title={
           <>
             <SplitWords text="سه قطعه،" />
-            <SplitWords text="سه روایت از زمان" wordClassName="text-metal" />
+            <SplitWords text="سه روایت از زمان" />
           </>
         }
         description="هر قطعه در تیراژ محدود، با شناسنامه‌ی اختصاصی و کالیبر تنظیم‌شده در شش موقعیت ساخته می‌شود."

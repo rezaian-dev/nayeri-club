@@ -23,7 +23,6 @@ export function CtaBand() {
           <div className="absolute inset-0 bg-[linear-gradient(100deg,color-mix(in_oklab,var(--background)_92%,transparent),color-mix(in_oklab,var(--background)_55%,transparent))]" />
           <div className="pointer-events-none absolute -left-16 -top-16 size-64 rounded-full bg-iris/30 blur-[80px]" />
           <div className="pointer-events-none absolute -bottom-24 right-0 size-72 rounded-full bg-aqua/20 blur-[90px]" />
-          <div className="pointer-events-none absolute inset-0 grid-lines opacity-30" />
 
           <div className="relative flex flex-col gap-8 p-7 sm:p-12 lg:flex-row lg:items-center lg:justify-between lg:p-14">
             <div className="max-w-xl">

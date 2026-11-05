@@ -120,7 +120,6 @@ export function AccountShell({
           className="relative overflow-hidden rounded-[28px] border border-border bg-card/50 p-6 backdrop-blur-md sm:p-7"
         >
           <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(120deg,color-mix(in_oklab,var(--iris)_16%,transparent),transparent_45%,color-mix(in_oklab,var(--aqua)_12%,transparent))]" />
-          <div className="pointer-events-none absolute inset-0 dot-grid opacity-30" />
           <div className="relative flex flex-wrap items-center gap-5">
             <span className="grid size-14 shrink-0 place-items-center rounded-2xl border border-border bg-background/60 text-[15px] font-semibold">
               {initialsOf(user.name)}

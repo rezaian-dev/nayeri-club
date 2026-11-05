@@ -108,7 +108,6 @@ export function Anatomy() {
   return (
     <section id="anatomy" className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24">
       <div className="relative overflow-hidden rounded-[34px] border border-border bg-card/40 backdrop-blur-md">
-        <div className="pointer-events-none absolute inset-0 dot-grid opacity-25" />
         <div className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-iris/20 blur-[90px]" />
         <div className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-aqua/15 blur-[90px]" />
 

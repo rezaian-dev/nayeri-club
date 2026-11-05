@@ -100,7 +100,6 @@ export default function ContactPage() {
 
           <Reveal delay={0.4}>
             <div className="relative overflow-hidden rounded-[26px] border border-border bg-card/40 p-5">
-              <div className="pointer-events-none absolute inset-0 grid-lines opacity-40" />
               <div className="relative">
                 <p className="inline-flex items-center gap-2 text-[11px] text-muted-foreground">
                   <Clock3 className="size-3.5 text-iris" />

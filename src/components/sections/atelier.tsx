@@ -27,7 +27,7 @@ const steps = [
 
 export function Atelier() {
   return (
-    <SectionBand id="atelier" tone="aqua" motif="engrave" side="start">
+    <SectionBand id="atelier">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-14">
         {/* image side */}
         <Parallax amount={26} className="order-2 lg:order-1">
@@ -90,11 +90,10 @@ export function Atelier() {
         {/* copy side */}
         <div className="order-1 lg:order-2">
           <SectionHeading
-            eyebrow="کارگاه"
             title={
               <>
                 <SplitWords text="پنجاه سال" />{" "}
-                <SplitWords text="وسواس،" wordClassName="text-metal" />{" "}
+                <SplitWords text="وسواس،" />{" "}
                 <SplitWords text="روی یک میز" />
               </>
             }

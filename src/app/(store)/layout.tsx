@@ -2,7 +2,6 @@ import { WishlistProvider } from "@/components/providers/wishlist-provider";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { MobileDock } from "@/components/layout/mobile-dock";
-import { Background } from "@/components/decor/background";
 import { ScrollProgress } from "@/components/motion/primitives";
 import { IntroSplash } from "@/components/layout/intro-splash";
 
@@ -24,7 +23,6 @@ export default function SiteLayout({
         رفتن به محتوای اصلی
       </a>
       <IntroSplash />
-      <Background />
       <ScrollProgress />
       <Header />
       <main id="main" className="relative z-10 pb-32 lg:pb-0">

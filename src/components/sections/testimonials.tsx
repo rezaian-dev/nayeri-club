@@ -43,7 +43,6 @@ export function Testimonials() {
       className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-24"
     >
       <SectionHeading
-        eyebrow="از زبانِ مالکان"
         title={
           <>
             <SplitWords text="ساعت را ما می‌سازیم،" />

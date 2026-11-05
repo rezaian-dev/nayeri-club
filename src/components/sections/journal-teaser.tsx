@@ -12,11 +12,10 @@ export function JournalTeaser() {
   return (
     <section className="relative mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:py-20">
       <SectionHeading
-        eyebrow="ژورنال نیر‌ی"
         title={
           <>
             <SplitWords text="یادداشت‌هایی از" />{" "}
-            <SplitWords text="پشتِ میزِ کار" wordClassName="text-metal" />
+            <SplitWords text="پشتِ میزِ کار" />
           </>
         }
         action={

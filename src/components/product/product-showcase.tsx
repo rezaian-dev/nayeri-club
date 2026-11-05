@@ -43,7 +43,6 @@ export function ProductShowcase({ product }: { product: Product }) {
             background: `radial-gradient(70% 60% at 50% 20%, ${product.palette.accent}22, transparent 70%)`,
           }}
         />
-        <div className="pointer-events-none absolute inset-0 dot-grid opacity-30" />
 
         <div className="relative h-[420px] sm:h-[520px]">
           <AnimatePresence mode="wait">

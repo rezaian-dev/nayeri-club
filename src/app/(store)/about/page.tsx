@@ -151,7 +151,7 @@ export default function AboutPage() {
           </Reveal>
           <h2 className="mx-auto mt-4 max-w-xl text-3xl font-semibold leading-[1.35] tracking-tight sm:text-[2.5rem]">
             <SplitWords text="پنج نقطه از" />{" "}
-            <SplitWords text="پنجاه سال" wordClassName="text-metal" />
+            <SplitWords text="پنجاه سال" />
           </h2>
         </div>
         <Timeline />
@@ -193,7 +193,7 @@ export default function AboutPage() {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-3xl font-semibold tracking-tight sm:text-[2.2rem]">
             <SplitWords text="دست‌هایی که" />{" "}
-            <SplitWords text="می‌سازند" wordClassName="text-metal" />
+            <SplitWords text="می‌سازند" />
           </h2>
           <p className="max-w-xs text-[12px] leading-7 text-muted-foreground">
             تیمِ کوچکِ ما عمداً کوچک مانده است؛ هر ساعت باید از دستِ یک انسانِ مشخص
