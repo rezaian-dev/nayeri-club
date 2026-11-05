@@ -86,7 +86,7 @@ function Bars({ bars, active }: { bars: Chapter["bars"]; active: boolean }) {
             <span className="text-muted-foreground">{bar.label}</span>
             <span className="tnum text-foreground/85">{bar.caption}</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-secondary">
+          <div className="h-1.5 overflow-hidden rounded-sm bg-secondary">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: active ? `${bar.value}%` : 0 }}

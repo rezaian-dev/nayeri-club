@@ -373,7 +373,7 @@ export function WarrantyBoard() {
               </div>
             </div>
 
-            <div className="mt-4 h-2 overflow-hidden rounded-full bg-border/50">
+            <div className="mt-4 h-2 overflow-hidden rounded-sm bg-border/50">
               <motion.div
                 initial={{ width: 0 }}
                 whileInView={{ width: `${(card.monthsLeft / card.monthsTotal) * 100}%` }}

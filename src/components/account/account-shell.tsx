@@ -141,7 +141,7 @@ export function AccountShell({
             <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-end">
               <div className="hidden text-left sm:block">
                 <p className="text-[11px] text-muted-foreground">پیشرفت تا نشان ابسیدین</p>
-                <div className="mt-1.5 h-1.5 w-40 overflow-hidden rounded-full bg-border/60">
+                <div className="mt-1.5 h-1.5 w-40 overflow-hidden rounded-sm bg-border/60">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${accountUser.tierProgress}%` }}
