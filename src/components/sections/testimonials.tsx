@@ -49,28 +49,6 @@ export function Testimonials() {
             <SplitWords text="روایت را آن‌ها" />
           </>
         }
-        action={
-          <div className="flex items-center gap-2">
-            <Button
-              variant="glass"
-              size="icon"
-              aria-label="نظر قبلی"
-              onClick={() => emblaApi?.scrollPrev()}
-              className="rounded-xl"
-            >
-              <ChevronRight className="size-4" />
-            </Button>
-            <Button
-              variant="glass"
-              size="icon"
-              aria-label="نظر بعدی"
-              onClick={() => emblaApi?.scrollNext()}
-              className="rounded-xl"
-            >
-              <ChevronLeft className="size-4" />
-            </Button>
-          </div>
-        }
       />
 
       <div
@@ -119,28 +97,50 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="mt-6 flex items-center justify-center gap-2">
-        {testimonials.map((_, i) => (
-          // 🎯 24px hit area (WCAG 2.5.8) around a small visual indicator.
-          <button
-            key={i}
-            type="button"
-            onClick={() => emblaApi?.scrollTo(i)}
-            aria-label={`رفتن به نظر ${i + 1}`}
-            aria-current={selected === i ? "true" : undefined}
-            className="grid size-6 place-items-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+      <div className="mt-8 flex items-center justify-between gap-4">
+        <div className="flex items-center gap-2">
+          {testimonials.map((_, i) => (
+            // 🎯 24px hit area (WCAG 2.5.8) around a small visual indicator.
+            <button
+              key={i}
+              type="button"
+              onClick={() => emblaApi?.scrollTo(i)}
+              aria-label={`رفتن به نظر ${i + 1}`}
+              aria-current={selected === i ? "true" : undefined}
+              className="grid size-6 place-items-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span
+                aria-hidden
+                className={cn(
+                  "block h-1.5 transition-all duration-400",
+                  selected === i
+                    ? "w-7 rounded-xs bg-[linear-gradient(90deg,var(--iris),var(--aqua))]"
+                    : "size-1.5 rounded-full bg-border hover:bg-muted-foreground/50",
+                )}
+              />
+            </button>
+          ))}
+        </div>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="glass"
+            size="icon"
+            aria-label="نظر قبلی"
+            onClick={() => emblaApi?.scrollPrev()}
+            className="rounded-xl"
           >
-            <span
-              aria-hidden
-              className={cn(
-                "block h-1.5 transition-all duration-400",
-                selected === i
-                  ? "w-7 rounded-xs bg-[linear-gradient(90deg,var(--iris),var(--aqua))]"
-                  : "size-1.5 rounded-full bg-border hover:bg-muted-foreground/50",
-              )}
-            />
-          </button>
-        ))}
+            <ChevronRight className="size-4" />
+          </Button>
+          <Button
+            variant="glass"
+            size="icon"
+            aria-label="نظر بعدی"
+            onClick={() => emblaApi?.scrollNext()}
+            className="rounded-xl"
+          >
+            <ChevronLeft className="size-4" />
+          </Button>
+        </div>
       </div>
     </section>
   );
