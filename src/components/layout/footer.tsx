@@ -56,6 +56,19 @@ export function Footer() {
         ["--band-accent" as string]: "var(--iris)",
       }}
     >
+      {/* 🎛️ engine-turned rosette: concentric guilloché rings and fine rays rising from the base */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-radial-gradient(circle_at_50%_100%,transparent_0_34px,rgb(157_144_255/0.085)_34px_35px)] [mask-image:linear-gradient(to_top,black_10%,transparent_80%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[repeating-conic-gradient(from_-90deg_at_50%_100%,transparent_0_3.2deg,rgb(157_144_255/0.06)_3.2deg_3.6deg)] [mask-image:radial-gradient(circle_at_50%_100%,black_0%,transparent_70%)]"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-72 bg-[radial-gradient(closest-side_at_50%_100%,rgb(124_108_255/0.28),transparent)]"
+      />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-iris/70 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.2]">
       </div>
