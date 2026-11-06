@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { usePathname } from "next/navigation";
 
 import { cn } from "@/lib/utils";
 
@@ -10,9 +9,6 @@ import { cn } from "@/lib/utils";
 export function HeaderBar({ children }: { children: React.ReactNode }) {
   const { scrollY } = useScroll();
   const [condensed, setCondensed] = React.useState(false);
-  const pathname = usePathname();
-  // 🌑 over the full-bleed home hero the bar uses the dark palette until the page scrolls
-  const overHero = pathname === "/" && !condensed;
 
   useMotionValueEvent(scrollY, "change", (v) => setCondensed(v > 24));
 
@@ -27,7 +23,6 @@ export function HeaderBar({ children }: { children: React.ReactNode }) {
           condensed
             ? "max-w-5xl border-border bg-background/70 shadow-[0_20px_50px_-30px_rgba(0,0,0,0.7)] backdrop-blur-xl"
             : "max-w-6xl border-transparent bg-transparent",
-          overHero && "dark",
         )}
       >
         {children}

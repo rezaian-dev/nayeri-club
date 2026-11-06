@@ -11,11 +11,11 @@ const specs = ["۵ سال گارانتی بین‌المللی", "ارسال ب�
 
 /**
  * Home hero: a live, platinum-cased timepiece beside the headline on an Iris light field.
- * Always rendered in the dark palette so the copy and the watch stay legible in both themes.
+ * Follows the active theme: an obsidian field in dark mode, a porcelain field in light mode.
  */
 export function Hero() {
   return (
-    <section className="dark relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background text-foreground">
+    <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-background text-foreground">
       <HeroBackdrop />
       <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-linear-to-t from-background to-transparent" />
 
@@ -30,21 +30,21 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="text-[13px] tracking-wide text-white/70"
+            className="text-[13px] tracking-wide text-muted-foreground"
           >
             کالکشن ۱۴۰۵ · هشت قطعه‌ی برگزیده
           </MotionP>
 
-          <h1 className="mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[1.1] tracking-tight text-white">
+          <h1 className="mt-6 text-[clamp(2.6rem,6.4vw,5.6rem)] font-semibold leading-[1.1] tracking-tight text-foreground">
             <SplitWords text="زمان را با دست" delay={0.15} className="block" />
-            <SplitWords text="می‌سازیم، نه با ماشین." delay={0.3} className="block text-white/70" />
+            <SplitWords text="می‌سازیم، نه با ماشین." delay={0.3} className="block text-muted-foreground" />
           </h1>
 
           <MotionP
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="mt-8 max-w-md text-[15px] leading-8 text-white/80"
+            className="mt-8 max-w-md text-[15px] leading-8 text-foreground/75"
           >
             از ۱۳۵۲ در تهران، هر ساعتِ نیری از ۱۱۸ قطعه ساخته می‌شود؛ قاب‌ها دست‌پرداخت، حرکت‌ها در شش موقعیت تنظیم
             و صفحه‌ها با لاکِ هفت‌لایه. این یک گالری است، نه یک فروشگاه.
@@ -74,7 +74,7 @@ export function Hero() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.8 }}
-            className="glass mt-12 flex flex-wrap gap-x-8 gap-y-3 rounded-2xl px-6 py-4 text-[12.5px] text-white/85"
+            className="glass mt-12 flex flex-wrap gap-x-8 gap-y-3 rounded-2xl px-6 py-4 text-[12.5px] text-foreground/85"
           >
             {specs.map((spec) => (
               <li key={spec}>{spec}</li>
