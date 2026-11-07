@@ -9,7 +9,6 @@ import { SplitWords } from "@/components/motion/primitives";
 import { SectionHeading } from "@/components/sections/section-heading";
 import { Button } from "@/components/ui/button";
 import { testimonials } from "@/lib/data/content";
-import { cn } from "@/lib/utils";
 
 export function Testimonials() {
   const [emblaRef, emblaApi] = useEmblaCarousel({
@@ -18,15 +17,7 @@ export function Testimonials() {
     direction: "rtl",
     containScroll: false,
   });
-  const [selected, setSelected] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
-
-  React.useEffect(() => {
-    if (!emblaApi) return;
-    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
-    onSelect();
-    emblaApi.on("select", onSelect).on("reInit", onSelect);
-  }, [emblaApi]);
 
   React.useEffect(() => {
     if (!emblaApi || paused) return;
@@ -65,9 +56,8 @@ export function Testimonials() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.6, delay: i * 0.06 }}
-                className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-border bg-card/50 p-6 backdrop-blur-md transition-colors hover:border-foreground/20"
+                className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-border bg-card/50 p-6 backdrop-blur-md"
               >
-                <div className="pointer-events-none absolute -left-8 -top-8 size-32 rounded-full bg-iris/10 blur-2xl transition-opacity duration-500 group-hover:opacity-100 sm:opacity-60" />
                 <Quote className="size-7 text-iris/40" />
                 <blockquote className="mt-4 text-[13.5px] leading-8 text-foreground/85">
                   {t.quote}
@@ -97,30 +87,7 @@ export function Testimonials() {
         </div>
       </div>
 
-      <div className="mt-8 flex items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          {testimonials.map((_, i) => (
-            // 🎯 24px hit area (WCAG 2.5.8) around a small visual indicator.
-            <button
-              key={i}
-              type="button"
-              onClick={() => emblaApi?.scrollTo(i)}
-              aria-label={`رفتن به نظر ${i + 1}`}
-              aria-current={selected === i ? "true" : undefined}
-              className="grid size-6 place-items-center rounded-full outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span
-                aria-hidden
-                className={cn(
-                  "block h-1.5 transition-all duration-400",
-                  selected === i
-                    ? "w-7 rounded-xs bg-[linear-gradient(90deg,var(--iris),var(--aqua))]"
-                    : "size-1.5 rounded-full bg-border hover:bg-muted-foreground/50",
-                )}
-              />
-            </button>
-          ))}
-        </div>
+      <div className="mt-8 flex justify-end">
         <div className="flex items-center gap-2">
           <Button
             variant="glass"
