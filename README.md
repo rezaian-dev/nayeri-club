@@ -187,7 +187,7 @@ cd mobile && npm run build          # بررسی نوع و بیلد موبایل
 
 1. API را روی HTTPS میزبانی کنید. مقادیر `MONGODB_URI`، `BETTER_AUTH_SECRET`، `BETTER_AUTH_URL`، `BETTER_AUTH_ALLOWED_HOSTS`، `API_CORS_ORIGINS` و `API_TRUST_PROXY` را تنظیم کنید (با یک پروکسی مقدار ۱).
 2. IP خروجی میزبان را در Network Access پروژه‌ی MongoDB Atlas اضافه کنید.
-3. وب‌سایت را با همان `MONGODB_URI` و `BETTER_AUTH_SECRET` و با `BETTER_AUTH_URL` مخصوص خودش میزبانی کنید.
+3. وب‌سایت را با همان `MONGODB_URI` و `BETTER_AUTH_SECRET` و با `BETTER_AUTH_URL` مخصوص خودش میزبانی کنید. در Vercel این سه متغیر را برای محیط Production در Settings → Environment Variables بگذارید و سپس Redeploy کنید؛ بدون آن‌ها صفحه‌ی `/account` خطا می‌دهد.
 4. بسته‌ی اندروید را با `VITE_API_URL` تولیدی بسازید.
 5. `GET /api/health`، ثبت‌نام و ورود از وب، و ورود از اپ را بررسی کنید.
 
