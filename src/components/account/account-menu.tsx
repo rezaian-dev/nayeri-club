@@ -3,18 +3,18 @@
 import * as React from "react";
 import Link from "next/link";
 import type { Route } from "next";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { DirectionProvider } from "@radix-ui/react-direction";
 import {
   Bell,
   ChevronDown,
   Heart,
   LayoutDashboard,
-  LogIn,
   LogOut,
   Package,
   Settings,
   ShieldCheck,
+  UserRound,
   Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -101,6 +101,7 @@ function AccountMenuLink({
 /** Account navigation in the storefront header. Guests go straight to the auth panel. */
 export function AccountMenu() {
   const router = useRouter();
+  const pathname = usePathname();
   const { data: session, isPending } = authClient.useSession();
   const [signingOut, setSigningOut] = React.useState(false);
   const user = session?.user;
@@ -122,6 +123,12 @@ export function AccountMenu() {
     }
   }, [router]);
 
+  const isAuthPage = pathname === "/account" || pathname.startsWith("/account/");
+
+  // The auth panel already provides sign-in/sign-up controls. Never render an
+  // account dropdown or a redundant account icon on those pages for guests.
+  if (isAuthPage && !user) return null;
+
   if (isPending) {
     return (
       <Button
@@ -133,17 +140,16 @@ export function AccountMenu() {
         disabled
         className="rounded-full border border-border text-muted-foreground"
       >
-        <UserAvatar name="" className="size-full border-0" />
+        <UserRound className="size-4" aria-hidden />
       </Button>
     );
   }
 
   if (!user) {
     return (
-      <Button asChild variant="ghost" size="sm" className="gap-1.5 rounded-full border border-border px-3 text-muted-foreground hover:text-foreground">
+      <Button asChild variant="ghost" size="sm" className="rounded-full border border-border px-4 text-muted-foreground hover:text-foreground">
         <Link href="/account" aria-label="ورود یا ساخت حساب" data-testid="account-auth-link">
-          <LogIn className="size-4" aria-hidden />
-          <span className="hidden sm:inline">ورود</span>
+          <span>ورود</span>
         </Link>
       </Button>
     );

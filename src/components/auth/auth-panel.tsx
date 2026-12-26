@@ -6,7 +6,6 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "motion/react";
-import { LogIn, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
@@ -102,10 +101,10 @@ export function AuthPanel() {
           <div role="group" aria-label="نوع ورود" className="mt-5 grid grid-cols-2 gap-1 rounded-2xl border border-border bg-background/50 p-1">
             {(
               [
-                { id: "sign-in", label: "ورود", Icon: LogIn },
-                { id: "sign-up", label: "ثبت‌نام", Icon: UserPlus },
+                { id: "sign-in", label: "ورود" },
+                { id: "sign-up", label: "ثبت‌نام" },
               ] as const
-            ).map(({ id, label, Icon }) => (
+            ).map(({ id, label }) => (
               <button
                 key={id}
                 type="button"
@@ -116,7 +115,6 @@ export function AuthPanel() {
                   mode === id ? "bg-card font-semibold text-foreground shadow-xs" : "text-muted-foreground hover:text-foreground",
                 )}
               >
-                <Icon className="size-3.5" aria-hidden />
                 {label}
               </button>
             ))}
@@ -166,7 +164,6 @@ export function AuthPanel() {
                 />
                 <ServerError message={serverError} />
                 <Button type="submit" variant="solid" className="w-full gap-2" size="lg" disabled={busy} aria-busy={busy} aria-label="ورود به حساب">
-                  <LogIn className="size-4" />
                   {busy ? "در حال ورود…" : "ورود"}
                 </Button>
               </form>
@@ -245,7 +242,6 @@ export function AuthPanel() {
                 />
                 <ServerError message={serverError} />
                 <Button type="submit" variant="solid" className="w-full gap-2" size="lg" disabled={busy} aria-busy={busy}>
-                  <UserPlus className="size-4" />
                   {busy ? "در حال ساخت حساب…" : "ساخت حساب"}
                 </Button>
               </form>

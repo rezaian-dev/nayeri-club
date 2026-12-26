@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   useSession: vi.fn(),
   signOut: vi.fn(),
   refresh: vi.fn(),
+  pathname: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
 }));
@@ -21,6 +22,7 @@ vi.mock("@/lib/auth-client", () => ({
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ refresh: mocks.refresh }),
+  usePathname: () => mocks.pathname(),
 }));
 
 vi.mock("sonner", () => ({
@@ -33,6 +35,7 @@ vi.mock("sonner", () => ({
 describe("AccountMenu", () => {
   beforeEach(() => {
     mocks.useSession.mockReturnValue({ data: null, isPending: false });
+    mocks.pathname.mockReturnValue("/");
     mocks.signOut.mockResolvedValue({ error: null });
   });
 
@@ -43,6 +46,15 @@ describe("AccountMenu", () => {
     expect(authLink).toHaveAttribute("href", "/account");
     expect(screen.queryByRole("menu")).not.toBeInTheDocument();
     expect(screen.queryByRole("menuitem", { name: "ورود یا ساخت حساب" })).not.toBeInTheDocument();
+  });
+
+  it("renders no account control for guests on auth pages", () => {
+    mocks.pathname.mockReturnValue("/account");
+    const { container } = render(<AccountMenu />);
+
+    expect(container).toBeEmptyDOMElement();
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "ورود یا ساخت حساب" })).not.toBeInTheDocument();
   });
 
   it("shows an avatar dropdown with account links and signs out", async () => {
