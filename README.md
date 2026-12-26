@@ -205,3 +205,10 @@ cd mobile && npm run build          # بررسی نوع و بیلد موبایل
 2. از Conventional Commits با یک scope کوتاه استفاده کنید، مثلاً `feat(admin): add order filters`.
 3. قبل از باز کردن Pull Request دروازه‌های کیفیت را اجرا کنید.
 4. توضیح کدها کوتاه و به انگلیسی باشد. اسرار، خروجی بیلد و فایل‌های محلی ابزارها را commit نکنید.
+
+<!-- rezaian-dev:shared-conventions -->
+
+## Repository conventions
+
+Shared editor, structure, quality and commit guidelines are documented in [CONTRIBUTING.md](CONTRIBUTING.md). Domain-specific content, licenses and existing public link restrictions remain unchanged.
+<!-- /rezaian-dev:shared-conventions -->

@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { motion } from "motion/react";
 import { LogIn, UserPlus } from "lucide-react";
+import { toast } from "sonner";
 
 import { authClient } from "@/lib/auth-client";
 import { Logo } from "@/components/layout/logo";
@@ -68,7 +69,14 @@ export function AuthPanel() {
       setBusy(false);
       return;
     }
+    setBusy(false);
+    toast.success("با موفقیت وارد شدید");
     router.refresh();
+  };
+
+  const networkError = (fallback: string) => {
+    setServerError(fallback);
+    setBusy(false);
   };
 
   return (
@@ -122,8 +130,12 @@ export function AuthPanel() {
                 onSubmit={signInForm.handleSubmit(async (values) => {
                   setBusy(true);
                   setServerError(null);
-                  const { error } = await authClient.signIn.email(values);
-                  finish(error, "ورود انجام نشد. دوباره تلاش کنید.");
+                  try {
+                    const { error } = await authClient.signIn.email(values);
+                    finish(error, "ورود انجام نشد. دوباره تلاش کنید.");
+                  } catch {
+                    networkError("خطای شبکه؛ ورود انجام نشد. دوباره تلاش کنید.");
+                  }
                 })}
               >
                 <FormField
@@ -153,7 +165,7 @@ export function AuthPanel() {
                   )}
                 />
                 <ServerError message={serverError} />
-                <Button type="submit" variant="solid" className="w-full gap-2" size="lg" disabled={busy} aria-busy={busy}>
+                <Button type="submit" variant="solid" className="w-full gap-2" size="lg" disabled={busy} aria-busy={busy} aria-label="ورود به حساب">
                   <LogIn className="size-4" />
                   {busy ? "در حال ورود…" : "ورود"}
                 </Button>
@@ -167,12 +179,16 @@ export function AuthPanel() {
                 onSubmit={signUpForm.handleSubmit(async (values) => {
                   setBusy(true);
                   setServerError(null);
-                  const { error } = await authClient.signUp.email({
-                    name: values.name,
-                    email: values.email,
-                    password: values.password,
-                  });
-                  finish(error, "ثبت‌نام انجام نشد. دوباره تلاش کنید.");
+                  try {
+                    const { error } = await authClient.signUp.email({
+                      name: values.name,
+                      email: values.email,
+                      password: values.password,
+                    });
+                    finish(error, "ثبت‌نام انجام نشد. دوباره تلاش کنید.");
+                  } catch {
+                    networkError("خطای شبکه؛ ثبت‌نام انجام نشد. دوباره تلاش کنید.");
+                  }
                 })}
               >
                 <FormField

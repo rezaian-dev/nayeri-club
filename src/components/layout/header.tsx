@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { ArrowUpLeft, Phone, UserRound } from "lucide-react";
+import { ArrowUpLeft, Phone } from "lucide-react";
 
 import { navItems } from "@/lib/navigation";
+import { AccountMenu } from "@/components/account/account-menu";
 import { Button } from "@/components/ui/button";
 import { HeaderBar } from "@/components/layout/header-bar";
 import { HeaderNav } from "@/components/layout/header-nav";
@@ -30,13 +31,7 @@ export function Header() {
               ۰۲۱ ۲۲۶۰ ۰۰۰۰
             </span>
           </a>
-          <Link
-            href="/account"
-            aria-label="پنل کاربری نیر‌ی کلاب"
-            className="grid size-11 place-items-center rounded-full border border-border text-muted-foreground transition-all duration-300 hover:scale-105 hover:border-foreground/25 hover:text-foreground sm:size-9"
-          >
-            <UserRound className="size-4" />
-          </Link>
+          <AccountMenu />
           <ThemeToggle />
           <Button asChild variant="solid" size="sm" className="hidden md:inline-flex">
             <Link href="/contact">
