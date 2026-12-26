@@ -159,7 +159,7 @@ function SelectTrigger({
       role="combobox"
       aria-haspopup="listbox"
       aria-expanded={open}
-      aria-controls={listId}
+      aria-controls={open ? listId : undefined}
       data-state={open ? "open" : "closed"}
       data-placeholder={value ? undefined : ""}
       onClick={() => setOpen(!open)}
@@ -176,7 +176,7 @@ function SelectTrigger({
       {children}
       <ChevronDown
         aria-hidden
-        className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-data-[state=open]:rotate-180 group-data-[state=open]:text-iris"
+        className="size-4 shrink-0 text-muted-foreground transition-colors duration-200 group-data-[state=open]:text-iris"
       />
     </button>
   );
@@ -196,7 +196,7 @@ function SelectContent({ className, align = "start", children }: { className?: s
       role="listbox"
       id={listId}
       className={cn(
-        "absolute z-50 min-w-full max-h-72 overflow-y-auto rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-2xl",
+        "absolute z-50 min-w-full max-h-72 overflow-y-auto overflow-anchor-none rounded-xl border border-border bg-popover p-1.5 text-popover-foreground shadow-2xl",
         "animate-in fade-in-0 duration-200 [animation-timing-function:cubic-bezier(0.22,1,0.36,1)]",
         flipUp ? "bottom-full mb-1.5 slide-in-from-bottom-1" : "top-full mt-1.5 slide-in-from-top-1",
         align === "end" ? "end-0" : "start-0",

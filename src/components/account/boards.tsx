@@ -95,10 +95,10 @@ export function OverviewBoard() {
   const warrantyMonths = warrantyCards.reduce((sum, w) => sum + w.monthsLeft, 0);
 
   const stats = [
-    { Icon: Package, label: "سفارش فعال", value: activeOrders.toLocaleString("fa-IR"), tint: "var(--iris)" },
-    { Icon: Heart, label: "علاقه‌مندی", value: wishlist.count.toLocaleString("fa-IR"), tint: "var(--orchid)" },
-    { Icon: Crown, label: "امتیاز کلاب", value: formatPrice(accountUser.points), tint: "var(--aqua)" },
-    { Icon: ShieldCheck, label: "ماه گارانتی باقی‌مانده", value: warrantyMonths.toLocaleString("fa-IR"), tint: "var(--aqua)" },
+    { Icon: Package, label: "سفارش فعال", value: activeOrders.toLocaleString("fa-IR"), tint: "var(--iris)", id: undefined },
+    { Icon: Heart, label: "علاقه‌مندی", value: wishlist.count.toLocaleString("fa-IR"), tint: "var(--orchid)", id: undefined },
+    { Icon: Crown, label: "امتیاز کلاب", value: formatPrice(accountUser.points), tint: "var(--aqua)", id: "club-wallet" },
+    { Icon: ShieldCheck, label: "ماه گارانتی باقی‌مانده", value: warrantyMonths.toLocaleString("fa-IR"), tint: "var(--aqua)", id: undefined },
   ];
 
   return (
@@ -107,10 +107,14 @@ export function OverviewBoard() {
         {stats.map((s, i) => (
           <motion.div
             key={s.label}
+            id={s.id}
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-[24px] border border-border bg-card/50 p-4 backdrop-blur-md"
+            className={cn(
+              "relative overflow-hidden rounded-[24px] border border-border bg-card/50 p-4 backdrop-blur-md",
+              s.id && "scroll-mt-28",
+            )}
           >
             <div
               className="pointer-events-none absolute inset-0 opacity-60"

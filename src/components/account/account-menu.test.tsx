@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -36,22 +36,18 @@ describe("AccountMenu", () => {
     mocks.signOut.mockResolvedValue({ error: null });
   });
 
-  it("opens a dropdown with sign-in for a signed-out visitor", async () => {
-    const user = userEvent.setup();
+  it("takes guests directly to the auth panel without an auth dropdown", () => {
     render(<AccountMenu />);
 
-    await user.click(screen.getByRole("button", { name: "حساب کاربری" }));
-
-    const menu = await screen.findByRole("menu");
-    expect(menu).toBeInTheDocument();
-    expect(menu).toHaveAttribute("aria-labelledby", screen.getByTestId("account-menu-trigger").id);
-    expect(menu).toHaveAttribute("dir", "rtl");
-    expect(screen.getByRole("menuitem", { name: "ورود یا ساخت حساب" })).toBeInTheDocument();
+    const authLink = screen.getByRole("link", { name: "ورود یا ساخت حساب" });
+    expect(authLink).toHaveAttribute("href", "/account");
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
+    expect(screen.queryByRole("menuitem", { name: "ورود یا ساخت حساب" })).not.toBeInTheDocument();
   });
 
-  it("shows account links and signs out from the dropdown", async () => {
+  it("shows an avatar dropdown with account links and signs out", async () => {
     mocks.useSession.mockReturnValue({
-      data: { user: { name: "علی رضایی", email: "ali@example.com" } },
+      data: { user: { name: "علی رضایی", email: "ali@example.com", image: null } },
       isPending: false,
     });
     const user = userEvent.setup();
@@ -59,22 +55,30 @@ describe("AccountMenu", () => {
 
     await user.click(screen.getByRole("button", { name: "حساب کاربری" }));
 
-    expect(await screen.findByText("علی رضایی")).toBeInTheDocument();
-    expect(screen.getByRole("menuitem", { name: "سفارش‌های من" })).toBeInTheDocument();
-    await user.click(screen.getByRole("menuitem", { name: "خروج از حساب" }));
+    const menu = await screen.findByRole("menu");
+    expect(menu).toHaveAttribute("aria-labelledby", screen.getByTestId("account-menu-trigger").id);
+    expect(menu).toHaveAttribute("dir", "rtl");
+    expect(screen.getAllByTestId("account-avatar")).toHaveLength(2);
+    expect(within(menu).getByRole("menuitem", { name: "سفارش‌های من" })).toHaveAttribute("href", "/account/orders");
+    expect(within(menu).getByRole("menuitem", { name: "کیف پول و امتیازها" })).toHaveAttribute("href", "/account#club-wallet");
+    expect(within(menu).getByRole("menuitem", { name: "علاقه‌مندی‌ها" })).toHaveAttribute("href", "/account/favorites");
+    expect(within(menu).getByRole("menuitem", { name: "گارانتی و سرویس" })).toHaveAttribute("href", "/account/warranty");
+    expect(within(menu).getByRole("menuitem", { name: "اعلان‌ها" })).toHaveAttribute("href", "/account/notifications");
+    expect(within(menu).getByRole("menuitem", { name: "پروفایل و تنظیمات" })).toHaveAttribute("href", "/account/profile");
+    expect(within(menu).queryByRole("menuitem", { name: "ورود یا ساخت حساب" })).not.toBeInTheDocument();
+
+    await user.click(within(menu).getByRole("menuitem", { name: "خروج از حساب" }));
 
     await waitFor(() => expect(mocks.signOut).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith("از حساب خارج شدید"));
     expect(mocks.refresh).toHaveBeenCalled();
   });
 
-  it("keeps the menu accessible while session state is loading", async () => {
+  it("keeps a stable disabled trigger while session state is loading", () => {
     mocks.useSession.mockReturnValue({ data: null, isPending: true });
-    const user = userEvent.setup();
     render(<AccountMenu />);
 
-    await user.click(screen.getByRole("button", { name: "حساب کاربری" }));
-
-    expect(await screen.findByRole("menuitem", { name: "در حال بررسی حساب…" })).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("button", { name: "حساب کاربری" })).toBeDisabled();
+    expect(screen.queryByRole("menu")).not.toBeInTheDocument();
   });
 });
