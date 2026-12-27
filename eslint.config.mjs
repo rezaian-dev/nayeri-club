@@ -13,6 +13,13 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
   ]),
+  {
+    files: ["mobile/**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      // 🧭 The mobile app uses Vite and native images, not next/image.
+      "@next/next/no-img-element": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

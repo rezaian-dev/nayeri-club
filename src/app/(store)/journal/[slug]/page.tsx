@@ -8,7 +8,7 @@ import { ArrowRight, CalendarDays, ChevronLeft, Clock3, PenLine } from "lucide-r
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Reveal } from "@/components/motion/primitives";
-import { ArticleShare } from "@/components/journal/article-tools";
+import { ArticleShare } from "@/components/journal/article-share";
 import { journal } from "@/lib/data/content";
 
 type Params = { slug: string };

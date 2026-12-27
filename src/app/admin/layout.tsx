@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { AntdRegistry } from "@ant-design/nextjs-registry";
 
 import { auth } from "@/lib/auth";
-import { AdminProvider } from "@/components/admin/provider";
+import { AdminProvider } from "@/components/admin/admin-provider";
 import { AdminFrame } from "@/components/admin/frame";
 
 export const metadata: Metadata = {
